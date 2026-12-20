@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite"
 
 // https://astro.build/config
 export default defineConfig({
-  site: "dundie.victorrosario.dev",
+  site: "https://dundie.victorrosario.dev",
   server: {
     allowedHosts: true
   },
