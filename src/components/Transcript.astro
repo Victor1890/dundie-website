@@ -23,9 +23,20 @@ const label = "m-0 mb-2 text-xs font-medium tracking-label text-muted uppercase"
           <div class="text-small text-muted">{agent.role}</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-sm text-muted">
-        <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
-        {agent.time}
+      <div class="flex items-center gap-4 text-sm text-muted">
+        <div class="flex items-center gap-2">
+          <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
+          {agent.time}
+        </div>
+        <button
+          type="button"
+          hidden
+          data-pause
+          aria-pressed="false"
+          class="inline-flex h-10 cursor-pointer items-center rounded-full border border-line bg-white px-4 text-sm text-ink transition-colors hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
+        >
+          Pause
+        </button>
       </div>
     </div>
     <div class="flex flex-col gap-6 px-6 pt-7 pb-8">
@@ -77,20 +88,38 @@ const label = "m-0 mb-2 text-xs font-medium tracking-label text-muted uppercase"
   if (root) {
     const words = [...root.querySelectorAll<HTMLElement>("[data-w]")];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const btn = root.querySelector<HTMLButtonElement>("[data-pause]")!;
     let timer: ReturnType<typeof setInterval> | undefined;
+    let paused = false;
+    let i = -2;
 
     const paint = (i: number) => words.forEach((w, k) => (w.dataset.s = k === i ? "cur" : k < i ? "past" : "future"));
 
-    const start = () => {
+    const run = () => {
       clearInterval(timer);
-      if (reduce.matches) return paint(999);
-      let i = -2;
-      paint(i);
       timer = setInterval(() => {
         i = i + 1 > words.length + 8 ? -3 : i + 1;
         paint(i);
       }, 320);
     };
+
+    const start = () => {
+      clearInterval(timer);
+      btn.hidden = reduce.matches;
+      if (reduce.matches) return paint(999);
+      i = -2;
+      paint(i);
+      if (!paused) run();
+    };
+
+    // Pause freezes the current word; Play resumes from it. Satisfies WCAG 2.2.2.
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.textContent = paused ? "Play" : "Pause";
+      if (paused) clearInterval(timer);
+      else run();
+    });
 
     reduce.addEventListener("change", start);
     start();

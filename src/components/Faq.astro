@@ -27,6 +27,7 @@ import { faqSection } from "@/data/home";
           </button>
           <div
             id={`faq-a-${i}`}
+            inert={i !== 0}
             role="region"
             aria-labelledby={`faq-q-${i}`}
             class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 peer-aria-expanded:grid-rows-[1fr] peer-aria-expanded:[&>div>p]:opacity-100 motion-reduce:transition-none"
@@ -45,11 +46,12 @@ import { faqSection } from "@/data/home";
 
 <script>
   // Each question toggles on its own. Open state lives in aria-expanded; CSS does the rest.
-  document
-    .querySelectorAll<HTMLElement>("[data-faq] button")
-    .forEach((b) =>
-      b.addEventListener("click", () =>
-        b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true")),
-      ),
-    );
+  document.querySelectorAll<HTMLElement>("[data-faq] button").forEach((b) =>
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      // Collapsed answers stay out of the accessibility tree and find-in-page focus.
+      document.getElementById(b.getAttribute("aria-controls")!)!.inert = !open;
+    }),
+  );
 </script>

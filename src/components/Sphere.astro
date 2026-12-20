@@ -15,7 +15,12 @@ const variants = { apricot: "sphere-apricot", sage: "sphere-sage", taupe: "spher
 <div
   role={label ? "img" : undefined}
   aria-label={label}
-  class:list={["relative rounded-full", variants[variant], pulse && "animate-sphere", className]}
+  class:list={[
+    "relative rounded-full",
+    variants[variant],
+    pulse && "animate-sphere motion-reduce:animate-none",
+    className,
+  ]}
 >
   <span class="absolute inset-0 overflow-hidden rounded-full">
     <svg aria-hidden="true" class="size-full opacity-40 mix-blend-multiply">
