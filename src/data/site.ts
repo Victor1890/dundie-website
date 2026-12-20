@@ -11,6 +11,6 @@ export const site = {
     github: "https://github.com/Victor1890/dundie",
     issues: "https://github.com/Victor1890/dundie/issues",
     huggingface: "https://huggingface.co/nvidia/personaplex-7b-v1",
-    paper: "https://arxiv.org/abs/2602.06053",
+    paper: "https://research.nvidia.com/labs/adlr/personaplex",
   },
 } as const;
