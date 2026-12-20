@@ -1,7 +1,14 @@
 import type { APIRoute } from "astro";
 import { canonicalUrl } from "@/lib/urls";
 
+const getRobotsTxt = (sitemapURL: URL) => `\
+User-agent: *
+Allow: /
+
+Sitemap: ${sitemapURL.href}
+`;
+
 export const GET: APIRoute = ({ site }) => {
-  const body = `User-agent: *\nAllow: /\n\nSitemap: ${canonicalUrl("/sitemap.xml", site!.href)}\n`;
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const sitemapURL = new URL("sitemap-index.xml", site)
+  return new Response(getRobotsTxt(sitemapURL), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

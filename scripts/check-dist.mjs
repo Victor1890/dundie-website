@@ -5,7 +5,8 @@ import { TITLE_MAX, DESCRIPTION_MIN, DESCRIPTION_MAX } from "../src/lib/seo.ts";
 
 const errors = [];
 const titles = new Set();
-const sitemap = existsSync("dist/sitemap.xml") ? readFileSync("dist/sitemap.xml", "utf8") : "";
+const sitemap = existsSync("dist/sitemap-0.xml") ? readFileSync("dist/sitemap-0.xml", "utf8") : "";
+if (!existsSync("dist/sitemap-index.xml")) errors.push("missing sitemap-index.xml");
 const fileOf = (path) => `dist${path === "/" ? "" : path}/index.html`;
 const idsOf = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 
@@ -29,7 +30,7 @@ for (const { path } of pages) {
   if (path === "/" && !/application\/ld\+json/.test(html)) errors.push(`${path}: no JSON-LD`);
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) errors.push(`${path}: ${h1} h1`);
-  if (!sitemap.includes(path === "/" ? "/</loc>" : `${path}</loc>`)) errors.push(`${path}: not in sitemap`);
+  if (!sitemap.includes(path === "/" ? "/</loc>" : `${path}/</loc>`)) errors.push(`${path}: not in sitemap`);
 
   // Duplicate ids break anchors and aria references.
   const ids = idsOf(html);
@@ -45,6 +46,7 @@ for (const { path } of pages) {
     if (!idsOf(readFileSync(tFile, "utf8")).includes(hash)) errors.push(`${path}: link ${href} -> no id "${hash}"`);
   }
 }
+if (sitemap.includes("/404")) errors.push("404 is in the sitemap");
 if (!existsSync("dist/404.html")) errors.push("missing 404.html");
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }

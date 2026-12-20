@@ -48,10 +48,10 @@ const jsonLd = path === "/" ? serializeJsonLd(homeJsonLd(base)) : undefined;
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content={site.themeColor} />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -86,7 +86,7 @@ const jsonLd = path === "/" ? serializeJsonLd(homeJsonLd(base)) : undefined;
         </filter>
       </defs>
     </svg>
-    <div id="top" class="text-ink [overflow:clip]">
+    <div id="top" class="text-ink overflow-clip">
       {shell === "landing" && <AnnouncementBar />}
       <div class="mx-auto max-w-300 border-x border-line bg-cream">
         <Header links={shell === "landing" ? navigation : []} action={action} />
