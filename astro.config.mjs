@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineConfig({
   // TODO: replace with the production URL. Canonical links and sitemap read it.
   site: 'https://example.com',
+  // One small stylesheet: inline it so it never blocks first paint.
+  build: { inlineStylesheets: 'always' },
   vite: {
     plugins: [
       tailwindcss()

@@ -5,7 +5,9 @@ import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import { headerAction, navigation, type NavLink } from "@/data/navigation";
 import { site } from "@/data/site";
+import { homeJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import { canonicalUrl } from "@/lib/urls";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -32,6 +34,7 @@ const {
 const base = Astro.site?.href ?? site.url;
 const canonical = canonicalUrl(path, base);
 const ogImage = canonicalUrl(image, base);
+const jsonLd = path === "/" ? serializeJsonLd(homeJsonLd(base)) : undefined;
 ---
 
 <!doctype html>
@@ -40,7 +43,11 @@ const ogImage = canonicalUrl(image, base);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -51,8 +58,17 @@ const ogImage = canonicalUrl(image, base);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={site.ogImageAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
     <a

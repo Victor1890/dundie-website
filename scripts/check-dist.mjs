@@ -22,6 +22,11 @@ for (const { path } of pages) {
   if (!desc) errors.push(`${path}: no description`);
   else if (desc.length < DESCRIPTION_MIN || desc.length > DESCRIPTION_MAX) errors.push(`${path}: description length ${desc.length}`);
   if (!/<link rel="canonical"/.test(html)) errors.push(`${path}: no canonical`);
+  // Every local asset the head points at must exist in dist/.
+  const assets = [...html.matchAll(/<(?:link|meta)[^>]*(?:href|content)="(https?:\/\/[^"/]+)?(\/[^"]+\.(?:png|ico|svg|webmanifest|woff2))"/g)];
+  for (const [, , file] of assets) if (!existsSync(`dist${file}`)) errors.push(`${path}: missing asset ${file}`);
+  if (!/property="og:image:alt"/.test(html)) errors.push(`${path}: no og:image:alt`);
+  if (path === "/" && !/application\/ld\+json/.test(html)) errors.push(`${path}: no JSON-LD`);
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) errors.push(`${path}: ${h1} h1`);
   if (!sitemap.includes(path === "/" ? "/</loc>" : `${path}</loc>`)) errors.push(`${path}: not in sitemap`);
