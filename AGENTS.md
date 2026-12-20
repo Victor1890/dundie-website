@@ -1,3 +1,7 @@
+## Architecture
+
+Read [docs/architecture.md](docs/architecture.md) before adding or moving files. It defines how the project is organised (pages, components, data, logic).
+
 ## Development
 
 When starting the dev server, use background mode:
