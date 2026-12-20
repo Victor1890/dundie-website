@@ -3,7 +3,6 @@ import { site } from "./site";
 
 export const announcement = {
   text: "Dundie isn't hosted yet. Clone the repo and run Emma on your own GPU.",
-  cta: { label: "View the repo", href: site.links.github },
 };
 
 export const hero = {
