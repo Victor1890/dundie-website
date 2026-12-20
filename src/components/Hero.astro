@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  cta: { label: string; href: string };
+}
+
+const { title, subtitle, cta } = Astro.props;
+---
+
+<section class="p-8 text-center">
+  <h1 class="text-4xl font-bold">{title}</h1>
+  <p class="mt-4">{subtitle}</p>
+  <a href={cta.href} class="mt-6 inline-block rounded bg-black px-4 py-2 text-white">{cta.label}</a>
+</section>

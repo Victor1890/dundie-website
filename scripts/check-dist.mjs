@@ -1,0 +1,30 @@
+// Reads dist/ after `astro build`. Run: pnpm check:dist
+import { readFileSync, existsSync } from "node:fs";
+import { pages } from "../src/data/pages.ts";
+import { TITLE_MAX, DESCRIPTION_MIN, DESCRIPTION_MAX } from "../src/lib/seo.ts";
+
+const errors = [];
+const titles = new Set();
+const sitemap = existsSync("dist/sitemap.xml.xml") ? "" : readFileSync("dist/sitemap.xml", "utf8");
+
+for (const { path } of pages) {
+  const file = `dist${path === "/" ? "" : path}/index.html`;
+  if (!existsSync(file)) { errors.push(`${path}: missing ${file}`); continue; }
+  const html = readFileSync(file, "utf8");
+  const title = html.match(/<title>(.*?)<\/title>/s)?.[1]?.trim();
+  const desc = html.match(/<meta name="description" content="(.*?)"/s)?.[1];
+  if (!title) errors.push(`${path}: no title`);
+  else if (title.length > TITLE_MAX) errors.push(`${path}: title too long`);
+  else if (titles.has(title)) errors.push(`${path}: duplicate title`);
+  else titles.add(title);
+  if (!desc) errors.push(`${path}: no description`);
+  else if (desc.length < DESCRIPTION_MIN || desc.length > DESCRIPTION_MAX) errors.push(`${path}: description length ${desc.length}`);
+  if (!/<link rel="canonical"/.test(html)) errors.push(`${path}: no canonical`);
+  const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
+  if (h1 !== 1) errors.push(`${path}: ${h1} h1`);
+  if (!sitemap.includes(`<loc>`) || !sitemap.includes(path === "/" ? "/</loc>" : `${path}</loc>`)) errors.push(`${path}: not in sitemap`);
+}
+if (!existsSync("dist/404.html")) errors.push("missing 404.html");
+
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+console.log(`dist ok: ${pages.length} page(s)`);

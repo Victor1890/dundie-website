@@ -1,0 +1,11 @@
+---
+import { site } from "@/data/site";
+import { footerLinks } from "@/data/navigation";
+---
+
+<footer class="p-4">
+  <ul class="flex gap-4">
+    {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+  </ul>
+  <p>&copy; {new Date().getFullYear()} {site.name}</p>
+</footer>

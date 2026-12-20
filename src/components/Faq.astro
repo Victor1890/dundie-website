@@ -1,0 +1,21 @@
+---
+import type { FaqEntry } from "@/data/home";
+
+interface Props {
+  entries: FaqEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<section id="faq" class="p-8">
+  <h2 class="text-2xl font-semibold">FAQ</h2>
+  {
+    entries.map((e) => (
+      <details class="mt-2">
+        <summary>{e.question}</summary>
+        <p>{e.answer}</p>
+      </details>
+    ))
+  }
+</section>

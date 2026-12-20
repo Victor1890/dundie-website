@@ -1,0 +1,2 @@
+# One rule per line: /old /new 301
+# Every target must be a page listed in src/data/pages.ts (tests/redirects.test.ts).
