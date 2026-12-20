@@ -1,13 +1,16 @@
 # Deploying to Cloudflare
 
-The site is static (`dist/`). It deploys to Cloudflare Pages, or to Workers static assets, with no adapter.
+The site is static (`dist/`). It deploys as Workers static assets, configured in `wrangler.jsonc`, with no Astro adapter. Do not run `astro add cloudflare`.
+
+Without `wrangler.jsonc`, `npx wrangler deploy` runs its auto-setup in CI, installs the adapter and builds into `.cloudflare/` instead of `dist/`. That breaks `check:dist`.
 
 ## Project settings
 
 | Setting | Value |
 | --- | --- |
 | Build command | `pnpm build` |
-| Output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Output directory | `dist` (set in `wrangler.jsonc`) |
 | Node | `22`, read from `.node-version` |
 | pnpm | read from `packageManager` in `package.json` |
 | Environment variable | `SITE_URL=https://your-domain` (no trailing slash) |
