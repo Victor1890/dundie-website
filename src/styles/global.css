@@ -80,6 +80,12 @@
 }
 
 @layer base {
+  /* Anchor links glide to their section. Skipped when the user asks for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   body {
     margin: 0;
     background: var(--color-cream);
