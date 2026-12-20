@@ -26,3 +26,6 @@ pnpm-debug.log*
 # tests
 playwright-report/
 test-results/
+
+# agents
+skills-lock.json
