@@ -20,13 +20,17 @@ const page = pages.find((p) => p.path === "/privacy")!;
     <div class="grid grid-cols-[--spacing(60)_minmax(0,1fr)] gap-14 max-nav:grid-cols-1 max-nav:gap-6">
       <nav
         aria-label="On this page"
-        class="sticky top-6 flex max-h-[calc(100vh-(--spacing(12)))] flex-col gap-3 self-start overflow-y-auto text-ui text-muted max-nav:hidden"
+        class="sticky top-6 max-h-[calc(100vh-(--spacing(12)))] self-start overflow-y-auto text-ui text-muted max-nav:hidden"
       >
-        {policy.map((s) => (
-          <a href={`#${s.id}`} class="hover:text-ink">
-            {s.title}
-          </a>
-        ))}
+        <ul class="m-0 flex list-none flex-col gap-3 p-0">
+          {policy.map((s) => (
+            <li>
+              <a href={`#${s.id}`} class="hover:text-ink">
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
       <div>
         {policy.map((s) => (
