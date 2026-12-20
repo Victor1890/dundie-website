@@ -41,7 +41,7 @@ export const policy: PolicySection[] = [
     blocks: [
       {
         type: "p",
-        html: "Dundie lets you practice spoken English with Emma, an AI English teacher. A React client runs in your browser, a Python relay connects the call, and the PersonaPlex voice model does the talking. You download the code from GitHub and host the pieces yourself.",
+        html: "Dundie lets you practice spoken English with Eimy, an AI English teacher. A React client runs in your browser, a Python relay connects the call, and the PersonaPlex voice model does the talking. You download the code from GitHub and host the pieces yourself.",
       },
       {
         type: "p",
@@ -55,7 +55,7 @@ export const policy: PolicySection[] = [
     blocks: [
       {
         type: "p",
-        html: "When you start a call, your browser asks for permission to use your microphone. While the call runs, your audio is streamed to the relay and the model server you configured, and Emma's reply is streamed back.",
+        html: "When you start a call, your browser asks for permission to use your microphone. While the call runs, your audio is streamed to the relay and the model server you configured, and Eimy's reply is streamed back.",
       },
       {
         type: "ul",

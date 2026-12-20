@@ -4,7 +4,7 @@ export const site = {
   url: "https://eternal-actions-survival-paths.trycloudflare.com",
   locale: "en",
   ogImage: "/og-image.png",
-  ogImageAlt: "Dundie: an open-source English teacher you run yourself, with Emma correcting a spoken sentence.",
+  ogImageAlt: "Dundie: an open-source English teacher you run yourself, with Eimy correcting a spoken sentence.",
   logo: "/dundie-app-icon-512.png",
   themeColor: "#fff9ee",
   links: {
