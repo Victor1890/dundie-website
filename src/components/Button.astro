@@ -1,0 +1,31 @@
+---
+interface Props {
+  href: string;
+  variant?: "dark" | "light";
+  size?: "sm" | "nav" | "md" | "lg";
+}
+
+const { href, variant = "dark", size = "md" } = Astro.props;
+
+const variants = {
+  dark: "bg-ink text-white",
+  light: "border border-line bg-white text-ink",
+};
+const sizes = {
+  sm: "h-8 px-3.5 text-sm",
+  nav: "h-11 px-5 text-ui",
+  md: "h-12 px-6 text-base",
+  lg: "h-14 px-8 text-lead",
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex items-center justify-center rounded-full transition-transform hover:-translate-y-px motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink",
+    variants[variant],
+    sizes[size],
+  ]}
+>
+  <slot />
+</a>

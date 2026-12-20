@@ -1,0 +1,25 @@
+---
+import { site } from "@/data/site";
+
+interface Props {
+  size?: "md" | "lg";
+  glow?: boolean;
+}
+
+const { size = "lg", glow = false } = Astro.props;
+---
+
+<a
+  href="/"
+  aria-label={`${site.name} home`}
+  class:list={[
+    "flex items-center gap-2.25 font-semibold tracking-display",
+    size === "lg" ? "text-card-title" : "text-xl",
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={["orb rounded-full", size === "lg" ? "size-4.5" : "size-4", glow && "shadow-glow"]}
+  ></span>
+  {site.name}
+</a>

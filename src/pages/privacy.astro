@@ -1,0 +1,56 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { pages } from "@/data/pages";
+import { policy, privacyIntro } from "@/data/privacy";
+
+const page = pages.find((p) => p.path === "/privacy")!;
+---
+
+<Layout {...page} action={{ label: "← Back to home", href: "/" }}>
+  <section class="px-gutter pt-14 pb-12">
+    <p class="m-0 mb-4 text-sm text-muted">{privacyIntro.updated}</p>
+    <h1 class="m-0 mb-6 text-page-title leading-none font-normal tracking-display">
+      {privacyIntro.title}
+      <span class="block text-stone">{privacyIntro.accent}</span>
+    </h1>
+    <p class="m-0 max-w-155 text-lead leading-[1.6] text-muted max-sm:text-base">{privacyIntro.lead}</p>
+  </section>
+
+  <section class="sec">
+    <div class="grid grid-cols-[--spacing(60)_minmax(0,1fr)] gap-14 max-nav:grid-cols-1 max-nav:gap-6">
+      <nav
+        aria-label="On this page"
+        class="sticky top-6 flex max-h-[calc(100vh-(--spacing(12)))] flex-col gap-3 self-start overflow-y-auto text-ui text-muted max-nav:hidden"
+      >
+        {policy.map((s) => (
+          <a href={`#${s.id}`} class="hover:text-ink">
+            {s.title}
+          </a>
+        ))}
+      </nav>
+      <div>
+        {policy.map((s) => (
+          <section
+            id={s.id}
+            class="border-t border-dotted border-rule py-9 first:border-t-0 first:pt-0 [&_a]:text-accent-deep [&_li]:mb-2 [&_li]:text-lead [&_li]:leading-[1.65] [&_li]:text-umber max-sm:[&_li]:text-base [&_p]:mb-3.5 [&_p]:max-w-170 [&_p]:text-lead [&_p]:leading-[1.65] [&_p]:text-umber max-sm:[&_p]:text-base [&_ul]:mb-3.5 [&_ul]:max-w-170 [&_ul]:list-disc [&_ul]:pl-5"
+          >
+            <h2 class="m-0 mb-3.5 text-subheading leading-[1.15] font-normal tracking-title max-sm:text-2xl">
+              {s.title}
+            </h2>
+            {s.blocks.map((b) =>
+              b.type === "p" ? (
+                <p set:html={b.html} />
+              ) : (
+                <ul>
+                  {b.items.map((i) => (
+                    <li set:html={i} />
+                  ))}
+                </ul>
+              ),
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,102 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { system, type Bar, type BarKind } from "@/data/home";
+
+const { cascaded, duplex } = system;
+
+const barBase = "absolute inset-y-0 flex items-center rounded-chip box-border";
+const barKind: Record<BarKind, string> = {
+  you: "bg-sand-deep px-3 text-small",
+  stage: "justify-center border border-dashed border-taupe text-xs text-muted",
+  emma: "bg-ink px-3 text-small text-white",
+  backchannel: "justify-center bg-accent-tint text-xs",
+};
+const chipKind: Record<BarKind, string> = {
+  you: "bg-sand-deep text-small",
+  stage: "border border-dashed border-taupe text-xs text-muted",
+  emma: "bg-ink text-small text-white",
+  backchannel: "bg-accent-tint text-small",
+};
+const pos = (b: Bar) => `left:${b.left}%;width:${b.width}%`;
+---
+
+<section id="system" class="sec">
+  <SectionHeader title={system.title} accent={system.accent}>
+    <Fragment slot="lead">{system.lead}</Fragment>
+  </SectionHeader>
+
+  <!-- Small screens: chips -->
+  <div class="card p-5 sm:hidden">
+    <div class="mb-2.5 text-small font-medium text-muted">{cascaded.label}</div>
+    <div class="flex flex-wrap items-center gap-2">
+      {cascaded.bars.map((b, i) => (
+        <>
+          {i > 0 && (
+            <span aria-hidden="true" class="text-stone">
+              →
+            </span>
+          )}
+          <span class:list={["rounded-chip px-3 py-2.25", chipKind[b.kind]]}>{b.label}</span>
+        </>
+      ))}
+    </div>
+    <p class="mt-2.5 mb-0 text-sm text-muted">{cascaded.note}</p>
+    <div class="my-4.5 h-px bg-line"></div>
+    <div class="mb-2.5 text-small font-medium text-ink">{duplex.label}</div>
+    <div class="flex flex-col gap-2">
+      {[
+        { who: "You", bars: duplex.you },
+        { who: "Emma", bars: duplex.emma },
+      ].map((row) => (
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-11 text-xs text-muted">{row.who}</span>
+          {row.bars.map((b) => (
+            <span class:list={["rounded-chip px-3 py-2.25", chipKind[b.kind]]}>{b.label}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+    <p class="mt-2.5 mb-0 text-sm text-muted">{duplex.note}</p>
+  </div>
+
+  <!-- sm and up: timeline -->
+  <div class="card p-panel max-sm:hidden">
+    <div class="grid grid-cols-[--spacing(22)_minmax(0,1fr)] items-center gap-x-4 gap-y-3.5">
+      <div class="text-small font-medium text-muted">{cascaded.label}</div>
+      <div class="relative h-13">
+        {cascaded.bars.map((b) => (
+          <div class:list={[barBase, barKind[b.kind]]} style={pos(b)}>
+            {b.label}
+          </div>
+        ))}
+      </div>
+      <div></div>
+      <p class="m-0 mb-2 text-sm text-muted">{cascaded.note}</p>
+      <div class="col-span-full my-3.5 h-px bg-line"></div>
+      <div class="self-start pt-2.5 text-small font-medium text-ink">{duplex.label}</div>
+      <div class="relative h-30.5">
+        <div class="absolute inset-x-0 top-0 h-13">
+          {duplex.you.map((b) => (
+            <div class:list={[barBase, barKind[b.kind]]} style={pos(b)}>
+              {b.label}
+            </div>
+          ))}
+        </div>
+        <div class="absolute inset-x-0 top-17.5 h-13">
+          {duplex.emma.map((b) => (
+            <div class:list={[barBase, barKind[b.kind]]} style={pos(b)}>
+              {b.label}
+            </div>
+          ))}
+        </div>
+        <div
+          aria-hidden="true"
+          class="absolute -top-1.5 -bottom-1.5 w-0.5 rounded-xs bg-accent"
+          style={`left:${duplex.interruptAt}%`}
+        ></div>
+      </div>
+      <div></div>
+      <p class="m-0 text-sm text-muted">{duplex.note}</p>
+    </div>
+  </div>
+</section>

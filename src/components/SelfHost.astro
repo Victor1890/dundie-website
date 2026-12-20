@@ -1,0 +1,59 @@
+---
+import Icon from "./Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { selfHost } from "@/data/home";
+
+const { card } = selfHost;
+---
+
+<section class="sec">
+  <SectionHeader title={selfHost.title} accent={selfHost.accent}>
+    <Fragment slot="lead">{selfHost.lead}</Fragment>
+  </SectionHeader>
+
+  <div class="flex flex-wrap items-center gap-x-14 gap-y-10">
+    <div class="flex min-w-0 grow shrink basis-90 flex-col gap-5" data-accordion>
+      {selfHost.items.map((a, i) => (
+        <div class="border-b border-dotted border-line pb-5">
+          <button
+            type="button"
+            aria-expanded={i === 0}
+            class="peer block w-full cursor-pointer text-left text-accordion leading-[1.2] tracking-title text-stone aria-expanded:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {a.title}
+          </button>
+          <p class="mt-3.5 mb-0 hidden max-w-110 text-base leading-[1.6] text-muted peer-aria-expanded:block">
+            {a.text}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="min-w-0 grow shrink basis-100">
+      <div class="relative box-border overflow-hidden rounded-card bg-[linear-gradient(160deg,#F1E8D8,#B8A998_60%,#B8A998)] p-showcase">
+        <svg aria-hidden="true" class="absolute inset-0 size-full opacity-35 mix-blend-multiply">
+          <rect width="100%" height="100%" filter="url(#grain)"></rect>
+        </svg>
+        <div class="relative rounded-2xl bg-white p-5.5 shadow-popover">
+          <div class="text-ui font-medium">{card.title}</div>
+          <div class="mb-3 text-small text-muted">{card.note}</div>
+          <div class="mb-4 flex items-center justify-between rounded-chip border border-line px-3 py-2.5 text-sm">
+            <span>{card.model}</span>
+            <Icon name="check" size={14} strokeWidth={2} />
+          </div>
+          <div class="mb-3.5 text-small leading-normal text-muted">{card.footnote}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // One open item at a time. Open state lives in aria-expanded; CSS does the rest.
+  document.querySelectorAll<HTMLElement>("[data-accordion]").forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("button")];
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => buttons.forEach((o) => o.setAttribute("aria-expanded", String(o === b)))),
+    );
+  });
+</script>

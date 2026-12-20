@@ -8,7 +8,22 @@ export interface PageMeta {
 export const pages: PageMeta[] = [
   {
     path: "/",
-    title: "Dundie",
-    description: "TODO: home page description, 70 to 160 characters long.",
+    title: "Dundie | Practice speaking English with Emma",
+    description:
+      "Talk with Emma, an open-source AI English teacher. She listens, replies instantly and fixes your mistakes as you speak. Run it on your own GPU.",
+  },
+  {
+    path: "/privacy",
+    title: "Privacy | Dundie",
+    description:
+      "Dundie is open source and you run it yourself, so your voice stays on your own machines. Here is exactly what that means.",
   },
 ];
+
+/** Not indexable, so it is not in `pages`. */
+export const notFoundPage = {
+  path: "/404",
+  title: "Page not found | Dundie",
+  description:
+    "The link may be broken, or the page may have moved. Dundie is still being built, so some pages don't exist yet.",
+};

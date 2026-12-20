@@ -1,0 +1,63 @@
+---
+import Button from "./Button.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { model } from "@/data/home";
+
+const { prompts, benchmark } = model;
+const tile =
+  "box-border flex min-h-47.5 min-w-0 grow shrink basis-45 flex-col justify-between rounded-tile bg-sand p-4.5";
+const pill = "self-start rounded-full border border-line bg-white px-3 py-1.5 text-small";
+---
+
+<section class="sec">
+  <SectionHeader title={model.title} accent={model.accent}>
+    <Fragment slot="lead">{model.lead}</Fragment>
+    <Button variant="light" href={model.paper.href}>
+      {model.paper.label}
+    </Button>
+  </SectionHeader>
+
+  <div class="flex flex-wrap gap-5">
+    <div class="card box-border flex min-w-0 grow-[1.4] shrink basis-120 flex-col p-7">
+      <h3 class="m-0 mb-1.5 text-card-title font-medium tracking-snug">{prompts.title}</h3>
+      <p class="m-0 mb-6 text-ui leading-[1.55] text-muted">{prompts.text}</p>
+      <div class="flex flex-1 flex-wrap gap-3">
+        <div class={tile}>
+          <span class={pill}>{prompts.role.label}</span>
+          <p class="m-0 font-mono text-small leading-[1.55] text-umber">{prompts.role.sample}</p>
+        </div>
+        <div class={tile}>
+          <span class={pill}>{prompts.voice.label}</span>
+          <div aria-hidden="true" class="flex h-16 items-center gap-1">
+            {prompts.voice.bars.map(([h, on]) => (
+              <span class:list={["w-1 rounded-xs", on ? "bg-accent" : "bg-stone"]} style={`height:${h}px`} />
+            ))}
+          </div>
+        </div>
+        <div class={tile}>
+          <span class={pill}>{prompts.duplex.label}</span>
+          <div aria-hidden="true" class="flex flex-col gap-2">
+            <span class="h-3 w-[70%] rounded-md bg-line"></span>
+            <span class="ml-[30%] h-3 w-[55%] rounded-md bg-ink"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card box-border flex min-w-0 grow shrink basis-80 flex-col justify-between gap-7 p-7">
+      <div>
+        <h3 class="m-0 mb-1.5 text-card-title font-medium tracking-snug">{benchmark.title}</h3>
+        <p class="m-0 text-ui leading-[1.55] text-muted">{benchmark.text}</p>
+      </div>
+      <dl class="m-0 flex flex-col">
+        {benchmark.rows.map((r) => (
+          <div class="flex items-baseline justify-between gap-4 border-t border-dotted border-line py-4 last:border-b">
+            <dt class="text-ui text-muted">{r.label}</dt>
+            <dd class="m-0 text-4xl font-normal tracking-display">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="m-0 text-small leading-normal text-muted">{benchmark.source}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import Sphere from "./Sphere.astro";
+import { transcript } from "@/data/home";
+
+const { agent } = transcript;
+const word =
+  "mx-px inline-block rounded-lg px-1.5 transition-colors data-[s=cur]:bg-accent-peach data-[s=cur]:text-ink data-[s=future]:text-muted data-[s=past]:text-ink data-fix:data-[s=past]:bg-accent-wash data-fix:font-semibold";
+const label = "m-0 mb-2 text-xs font-medium tracking-label text-muted uppercase";
+---
+
+<section class="sec">
+  <SectionHeader title={transcript.title} accent={transcript.accent}>
+    <Fragment slot="lead">{transcript.lead}</Fragment>
+  </SectionHeader>
+
+  <div class="card mx-auto max-w-215 overflow-hidden" data-transcript>
+    <div class="flex items-center justify-between gap-4 border-b border-sand-deep px-6 py-4">
+      <div class="flex items-center gap-3">
+        <Sphere variant="taupe" class="size-8.5" />
+        <div>
+          <div class="text-ui font-medium">{agent.name}</div>
+          <div class="text-small text-muted">{agent.role}</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-sm text-muted">
+        <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
+        {agent.time}
+      </div>
+    </div>
+    <div class="flex flex-col gap-6 px-6 pt-7 pb-8">
+      <div class="max-w-155">
+        <div class={label}>You</div>
+        <p class="m-0 text-quote leading-normal tracking-snug">
+          {transcript.learner.map((w) => (
+            <span
+              data-w
+              data-s="past"
+              class:list={[
+                word,
+                w.err && "underline decoration-accent decoration-wavy decoration-[1.5px] underline-offset-6",
+              ]}
+            >
+              {w.t}
+            </span>
+          ))}
+        </p>
+      </div>
+      <div class="self-end rounded-card border border-sand-deep bg-warm px-5.5 pt-5 pb-5.5 sm:max-w-160">
+        <div class={label}>Emma</div>
+        <p class="m-0 text-reply leading-normal tracking-snug">
+          {transcript.emma.map((w) => (
+            <span data-w data-s="past" data-fix={w.fix ? "" : undefined} class={word}>
+              {w.t}
+            </span>
+          ))}
+        </p>
+        <div class="mt-4.5 flex flex-wrap gap-2.5">
+          {transcript.chips.map((c) => (
+            <span class="inline-flex h-8.5 items-center gap-2.5 rounded-full border border-accent-soft bg-white px-3.5 text-sm">
+              <s class="text-muted">{c.from}</s>
+              <span aria-hidden="true" class="text-accent-deep">
+                →
+              </span>
+              <strong class="font-semibold">{c.to}</strong>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Highlights one word at a time to suggest a live call. Static when motion is reduced.
+  const root = document.querySelector<HTMLElement>("[data-transcript]");
+  if (root) {
+    const words = [...root.querySelectorAll<HTMLElement>("[data-w]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const paint = (i: number) => words.forEach((w, k) => (w.dataset.s = k === i ? "cur" : k < i ? "past" : "future"));
+
+    const start = () => {
+      clearInterval(timer);
+      if (reduce.matches) return paint(999);
+      let i = -2;
+      paint(i);
+      timer = setInterval(() => {
+        i = i + 1 > words.length + 8 ? -3 : i + 1;
+        paint(i);
+      }, 320);
+    };
+
+    reduce.addEventListener("change", start);
+    start();
+  }
+</script>

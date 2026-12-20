@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: "apricot" | "sage" | "taupe";
+  /** Soft breathing animation. */
+  pulse?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const { variant = "apricot", pulse = false, label, class: className } = Astro.props;
+// Full class names, so Tailwind can see them.
+const variants = { apricot: "sphere-apricot", sage: "sphere-sage", taupe: "sphere-taupe" };
+---
+
+<div
+  role={label ? "img" : undefined}
+  aria-label={label}
+  class:list={["relative rounded-full", variants[variant], pulse && "animate-sphere", className]}
+>
+  <span class="absolute inset-0 overflow-hidden rounded-full">
+    <svg aria-hidden="true" class="size-full opacity-40 mix-blend-multiply">
+      <rect width="100%" height="100%" filter="url(#grain)"></rect>
+    </svg>
+  </span>
+  <slot />
+</div>

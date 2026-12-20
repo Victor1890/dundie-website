@@ -1,0 +1,19 @@
+---
+import Button from "./Button.astro";
+import { finalCta } from "@/data/home";
+---
+
+<section id="cta" class="sec py-30 max-sm:py-30">
+  <div class="flex flex-wrap items-end justify-between gap-x-14 gap-y-9">
+    <h2 class="m-0 max-w-205 text-cta leading-none font-normal tracking-heading">
+      {finalCta.title}
+      <span class="block text-stone">{finalCta.accent}</span>
+    </h2>
+    <div class="flex flex-col items-start gap-3.5">
+      <Button size="lg" href={finalCta.cta.href}>
+        {finalCta.cta.label}
+      </Button>
+      <span class="text-sm text-muted">{finalCta.note}</span>
+    </div>
+  </div>
+</section>

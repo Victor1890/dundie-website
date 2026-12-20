@@ -1,0 +1,28 @@
+---
+import { icons, type IconName } from "@/data/icons";
+
+interface Props {
+  name: IconName;
+  size?: number;
+  strokeWidth?: number;
+}
+
+const { name, size = 26, strokeWidth = 1.5 } = Astro.props;
+const icon = icons[name] as { d: string[]; solid?: boolean };
+---
+
+<svg
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={icon.solid ? "currentColor" : "none"}
+  stroke={icon.solid ? undefined : "currentColor"}
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {icon.d.map((d) => (
+    <path d={d} />
+  ))}
+</svg>

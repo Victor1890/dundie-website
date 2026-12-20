@@ -1,10 +1,31 @@
 import { expect, test } from "@playwright/test";
 
-test("home page renders and main navigation links work", async ({ page }) => {
+test("home renders and nav links reach their sections", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link").first().click();
-  await expect(page).toHaveURL(/#/);
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "How it works" }).click();
+  await expect(page).toHaveURL(/#how$/);
+});
+
+test("faq opens and closes", async ({ page }) => {
+  await page.goto("/");
+  const q = page.getByRole("button", { name: "Can I try Dundie today?" });
+  await expect(q).toHaveAttribute("aria-expanded", "false");
+  await q.click();
+  await expect(q).toHaveAttribute("aria-expanded", "true");
+});
+
+test("role tabs switch the prompt", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("tab", { name: "Travel English" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("travel", { timeout: 5000 });
+});
+
+test("privacy page is reachable from the footer", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+  await expect(page).toHaveURL(/\/privacy\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Privacy");
 });
 
 test("unknown url shows the 404 page", async ({ page }) => {

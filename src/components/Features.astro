@@ -1,0 +1,21 @@
+---
+import IconTile from "./IconTile.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { features } from "@/data/home";
+---
+
+<section id="features" class="sec">
+  <SectionHeader title={features.title} accent={features.accent}>
+    <Fragment slot="lead">{features.lead}</Fragment>
+  </SectionHeader>
+  <div class="flex flex-wrap overflow-hidden rounded-card border border-line bg-white">
+    {features.items.map((f) => (
+      <div class="box-border min-w-75 flex-[1_1_50%] border-line p-9 odd:border-r nth-[-n+2]:border-b">
+        <IconTile name={f.icon} class="mb-10" />
+        <h3 class="m-0 mb-2.5 text-2xl font-medium tracking-title">{f.title}</h3>
+        <p class="m-0 mb-5 text-base leading-[1.6] text-muted">{f.text}</p>
+        <span class="font-mono text-small text-muted">{f.tag}</span>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "@/data/icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<span class:list={["flex size-13 items-center justify-center rounded-tile bg-sand", className]}>
+  <Icon name={name} />
+</span>

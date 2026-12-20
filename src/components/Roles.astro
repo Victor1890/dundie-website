@@ -1,0 +1,110 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { roles } from "@/data/home";
+
+const first = roles.items[0]!;
+---
+
+<section class="-mx-px bg-ink px-gutter py-12 text-cream" data-roles={JSON.stringify(roles.items)}>
+  <SectionHeader title={roles.title} accent={roles.accent} tone="dark">
+    <Fragment slot="lead">{roles.lead}</Fragment>
+  </SectionHeader>
+
+  <div role="tablist" aria-label={roles.tabsLabel} class="mb-8 flex flex-wrap gap-2.5">
+    {roles.items.map((r, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`role-tab-${i}`}
+        aria-selected={i === 0}
+        aria-controls="role-panel"
+        tabindex={i === 0 ? 0 : -1}
+        class="inline-flex h-11 cursor-pointer items-center rounded-full border border-umber px-5 text-ui text-cream transition-colors hover:border-taupe aria-selected:border-white aria-selected:bg-white aria-selected:text-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream motion-reduce:transition-none"
+      >
+        {r.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="flex flex-wrap items-stretch gap-x-14 gap-y-8">
+    <div class="min-w-0 grow shrink basis-80">
+      <h3 class="m-0 mb-3 text-subheading font-normal tracking-title text-white" data-role-title>
+        {first.label}
+      </h3>
+      <p class="m-0 max-w-105 text-lead leading-[1.6] text-line" data-role-text>
+        {first.text}
+      </p>
+    </div>
+    <div
+      role="tabpanel"
+      id="role-panel"
+      aria-labelledby="role-tab-0"
+      class="box-border min-w-0 grow-[1.3] shrink basis-100 rounded-card border border-umber p-7"
+    >
+      <div class="mb-3.5 text-xs tracking-label text-taupe uppercase">{roles.panelLabel}</div>
+      <p class="m-0 min-h-40 font-mono text-ui leading-[1.7] text-cream" data-role-prompt>
+        {first.prompt}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface Role {
+    label: string;
+    text: string;
+    prompt: string;
+  }
+  const root = document.querySelector<HTMLElement>("[data-roles]");
+  if (root) {
+    const items: Role[] = JSON.parse(root.dataset.roles ?? "[]");
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const panel = root.querySelector<HTMLElement>("[role=tabpanel]")!;
+    const title = root.querySelector<HTMLElement>("[data-role-title]")!;
+    const text = root.querySelector<HTMLElement>("[data-role-text]")!;
+    const prompt = root.querySelector<HTMLElement>("[data-role-prompt]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    const select = (k: number) => {
+      const role = items[k]!;
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", String(j === k));
+        t.tabIndex = j === k ? 0 : -1;
+      });
+      panel.setAttribute("aria-labelledby", `role-tab-${k}`);
+      title.textContent = role.label;
+      text.textContent = role.text;
+
+      clearInterval(timer);
+      if (reduce.matches) {
+        prompt.textContent = role.prompt;
+        return;
+      }
+      // Type the prompt out, 4 characters per tick.
+      let n = 0;
+      prompt.textContent = "\u258D";
+      timer = setInterval(() => {
+        n += 4;
+        if (n >= role.prompt.length) {
+          clearInterval(timer);
+          prompt.textContent = role.prompt;
+          return;
+        }
+        prompt.textContent = role.prompt.slice(0, n) + "\u258D";
+      }, 22);
+    };
+
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => select(k));
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = (k + d + tabs.length) % tabs.length;
+        select(next);
+        tabs[next]!.focus();
+      });
+    });
+  }
+</script>

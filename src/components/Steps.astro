@@ -1,0 +1,23 @@
+---
+import IconTile from "./IconTile.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { steps } from "@/data/home";
+---
+
+<section id="how" class="sec">
+  <SectionHeader title={steps.title} accent={steps.accent}>
+    <Fragment slot="lead">{steps.lead}</Fragment>
+  </SectionHeader>
+  <div class="flex flex-wrap overflow-hidden rounded-card border border-line bg-white">
+    {steps.items.map((s, i) => (
+      <div class="box-border min-w-0 grow shrink basis-70 border-r border-line p-8 last:border-r-0">
+        <div class="mb-14 flex items-center justify-between">
+          <IconTile name={s.icon} />
+          <span class="font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+        </div>
+        <h3 class="m-0 mb-2.5 text-card-title font-medium tracking-snug">{s.title}</h3>
+        <p class="m-0 text-base leading-[1.6] text-muted">{s.text}</p>
+      </div>
+    ))}
+  </div>
+</section>

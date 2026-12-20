@@ -1,16 +1,31 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Hero from "@/components/Hero.astro";
-import FeatureGrid from "@/components/FeatureGrid.astro";
 import Faq from "@/components/Faq.astro";
-import { hero, features, faq } from "@/data/home";
+import Features from "@/components/Features.astro";
+import FinalCta from "@/components/FinalCta.astro";
+import Hero from "@/components/Hero.astro";
+import ModelSection from "@/components/ModelSection.astro";
+import OpenSource from "@/components/OpenSource.astro";
+import Roles from "@/components/Roles.astro";
+import SelfHost from "@/components/SelfHost.astro";
+import Steps from "@/components/Steps.astro";
+import SystemDiagram from "@/components/SystemDiagram.astro";
+import Transcript from "@/components/Transcript.astro";
 import { pages } from "@/data/pages";
 
 const page = pages.find((p) => p.path === "/")!;
 ---
 
-<Layout {...page}>
-  <Hero {...hero} />
-  <FeatureGrid features={features} />
-  <Faq entries={faq} />
+<Layout {...page} shell="landing">
+  <Hero />
+  <SystemDiagram />
+  <Transcript />
+  <Steps />
+  <ModelSection />
+  <Features />
+  <SelfHost />
+  <Roles />
+  <OpenSource />
+  <Faq />
+  <FinalCta />
 </Layout>

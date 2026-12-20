@@ -1,21 +1,55 @@
 ---
-import type { FaqEntry } from "@/data/home";
-
-interface Props {
-  entries: FaqEntry[];
-}
-
-const { entries } = Astro.props;
+import Icon from "./Icon.astro";
+import { faq } from "@/data/faq";
+import { faqSection } from "@/data/home";
 ---
 
-<section id="faq" class="p-8">
-  <h2 class="text-2xl font-semibold">FAQ</h2>
-  {
-    entries.map((e) => (
-      <details class="mt-2">
-        <summary>{e.question}</summary>
-        <p>{e.answer}</p>
-      </details>
-    ))
-  }
+<section class="sec">
+  <div class="flex flex-wrap gap-x-16 gap-y-8">
+    <h2 class="m-0 min-w-0 grow shrink basis-65 text-heading leading-[1.05] font-normal tracking-heading max-sm:tracking-title">
+      {faqSection.title}
+      <span class="text-ink">{faqSection.accent}</span>
+    </h2>
+    <div class="min-w-0 grow-[2] shrink basis-125" data-faq>
+      {faq.map((f, i) => (
+        <div class="border-b border-dotted border-line">
+          <button
+            type="button"
+            id={`faq-q-${i}`}
+            aria-expanded={i === 0}
+            aria-controls={`faq-a-${i}`}
+            class="group peer -mx-3 box-border flex w-[calc(100%+--spacing(6))] cursor-pointer items-center justify-between gap-5 rounded-xl px-3 py-5 text-left text-lead leading-[1.4] text-ink transition-colors hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
+          >
+            <span>{f.question}</span>
+            <span class="flex-none transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none">
+              <Icon name="chevron" size={18} strokeWidth={1.8} />
+            </span>
+          </button>
+          <div
+            id={`faq-a-${i}`}
+            role="region"
+            aria-labelledby={`faq-q-${i}`}
+            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 peer-aria-expanded:grid-rows-[1fr] peer-aria-expanded:[&>div>p]:opacity-100 motion-reduce:transition-none"
+          >
+            <div class="min-h-0 overflow-hidden">
+              <p class="m-0 mb-5.5 max-w-140 text-base leading-[1.65] text-umber opacity-0 transition-opacity duration-300 motion-reduce:transition-none">
+                {f.answer}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
+
+<script>
+  // Each question toggles on its own. Open state lives in aria-expanded; CSS does the rest.
+  document
+    .querySelectorAll<HTMLElement>("[data-faq] button")
+    .forEach((b) =>
+      b.addEventListener("click", () =>
+        b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true")),
+      ),
+    );
+</script>

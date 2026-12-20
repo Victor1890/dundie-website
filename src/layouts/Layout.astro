@@ -1,34 +1,54 @@
 ---
 import "@/styles/global.css";
-import Header from "@/components/Header.astro";
+import AnnouncementBar from "@/components/AnnouncementBar.astro";
 import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { headerAction, navigation, type NavLink } from "@/data/navigation";
 import { site } from "@/data/site";
 import { canonicalUrl } from "@/lib/urls";
 
 interface Props {
   title: string;
   description: string;
-  /** Site path of this page, e.g. "/pricing". Used for the canonical link. */
+  /** Site path of this page, e.g. "/privacy". Used for the canonical link. */
   path: string;
   image?: string;
+  /** "landing": announcement bar, nav, full footer. "simple": logo, one button, short footer. */
+  shell?: "landing" | "simple";
+  /** Replaces the header button. */
+  action?: NavLink;
+  noindex?: boolean;
 }
 
-const { title, description, path, image = site.ogImage } = Astro.props;
-const canonical = canonicalUrl(path, Astro.site?.href ?? site.url);
-const ogImage = canonicalUrl(image, Astro.site?.href ?? site.url);
+const {
+  title,
+  description,
+  path,
+  image = site.ogImage,
+  shell = "simple",
+  action = headerAction,
+  noindex = false,
+} = Astro.props;
+const base = Astro.site?.href ?? site.url;
+const canonical = canonicalUrl(path, base);
+const ogImage = canonicalUrl(image, base);
 ---
 
 <!doctype html>
 <html lang={site.locale}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -38,10 +58,24 @@ const ogImage = canonicalUrl(image, Astro.site?.href ?? site.url);
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <Header />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <!-- Paper grain used by the spheres -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+          <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        </filter>
+      </defs>
+    </svg>
+    <div id="top" class="text-ink [overflow:clip]">
+      {shell === "landing" && <AnnouncementBar />}
+      <div class="mx-auto max-w-300 border-x border-line bg-cream">
+        <Header links={shell === "landing" ? navigation : []} action={action} />
+        <main>
+          <slot />
+        </main>
+        <Footer variant={shell === "landing" ? "full" : "simple"} />
+      </div>
+    </div>
   </body>
 </html>

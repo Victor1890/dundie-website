@@ -1,10 +1,71 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/Button.astro";
+import Sphere from "@/components/Sphere.astro";
+import { notFoundPage } from "@/data/pages";
+import { site } from "@/data/site";
+
+const digit = "font-light tracking-huge text-line";
 ---
 
-<Layout title="Page not found" description="The page you are looking for does not exist or has moved." path="/404">
-  <section class="p-8 text-center">
-    <h1 class="text-4xl font-bold">Page not found</h1>
-    <a href="/">Back to home</a>
+<Layout {...notFoundPage} noindex>
+  <section class="px-gutter pt-6 pb-18">
+    <div aria-hidden="true" class="mb-14 flex items-center text-giant leading-none">
+      <span class={digit}>4</span>
+      <Sphere variant="apricot" pulse class="mx-[-.04em] size-[1em]" />
+      <span class={digit}>4</span>
+    </div>
+
+    <div class="flex flex-wrap items-start justify-between gap-x-14 gap-y-8">
+      <div class="min-w-0 grow shrink basis-105">
+        <p class="m-0 mb-3.5 text-sm text-muted">Error 404</p>
+        <h1 class="m-0 mb-8 text-headline leading-[1.02] font-normal tracking-display">
+          This page<span class="block text-stone">wandered off.</span>
+        </h1>
+        <div class="flex flex-wrap gap-3">
+          <Button href="/">Back to home</Button>
+          <Button variant="light" href={site.links.issues}>
+            Report a broken link
+          </Button>
+        </div>
+      </div>
+      <div class="min-w-0 shrink basis-115">
+        <p class="m-0 mt-2 mb-7 text-lead leading-[1.6] text-muted">{notFoundPage.description}</p>
+        <div class="rounded-card border border-sand-deep bg-warm px-5.5 pt-5 pb-5.5">
+          <div class="m-0 mb-2 text-xs font-medium tracking-label text-muted uppercase">Emma</div>
+          <p class="m-0 text-reply-sm leading-normal tracking-snug">
+            Hmm, I can't find that page. Let's head back to the start.
+          </p>
+          <div class="mt-4.5 flex flex-wrap gap-2.5">
+            <span class="inline-flex h-8.5 items-center gap-2.5 rounded-full border border-accent-soft bg-white px-3.5 text-sm">
+              <s class="text-muted">this link</s>
+              <span aria-hidden="true" class="text-accent-deep">
+                →
+              </span>
+              <strong class="font-semibold">the homepage</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav
+      aria-label="Pages you can try"
+      class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-dotted border-rule pt-7 text-base"
+    >
+      <span class="text-muted">Try instead</span>
+      {[
+        { label: "Home", href: "/" },
+        { label: "Privacy", href: "/privacy" },
+        { label: "GitHub repo", href: site.links.github },
+      ].map((l) => (
+        <a
+          href={l.href}
+          class="inline-flex min-h-11 items-center border-b border-dotted border-stone hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink"
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
   </section>
 </Layout>
