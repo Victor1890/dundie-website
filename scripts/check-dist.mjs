@@ -4,6 +4,9 @@ import { pages } from "../src/data/pages.ts";
 import { TITLE_MAX, DESCRIPTION_MIN, DESCRIPTION_MAX } from "../src/lib/seo.ts";
 
 const errors = [];
+// A deploy build must not ship localhost canonicals. Set SITE_URL in the host.
+if ((process.env.CF_PAGES || process.env.WORKERS_CI) && /localhost/.test(readFileSync("dist/index.html", "utf8").match(/rel="canonical" href="([^"]*)"/)?.[1] ?? ""))
+  errors.push("canonical points at localhost: set SITE_URL");
 const titles = new Set();
 const sitemap = existsSync("dist/sitemap-0.xml") ? readFileSync("dist/sitemap-0.xml", "utf8") : "";
 if (!existsSync("dist/sitemap-index.xml")) errors.push("missing sitemap-index.xml");

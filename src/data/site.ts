@@ -1,7 +1,7 @@
 export const site = {
   name: "Dundie",
-  // TODO: production URL. Must match `site` in astro.config.mjs.
-  url: "https://eternal-actions-survival-paths.trycloudflare.com",
+  // Fallback only. The real URL is `site` in astro.config.mjs (SITE_URL).
+  url: "http://localhost:4321",
   locale: "en",
   ogImage: "/og-image.png",
   ogImageAlt: "Dundie: an open-source English teacher you run yourself, with Eimy correcting a spoken sentence.",

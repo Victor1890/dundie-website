@@ -5,8 +5,8 @@ import tailwindcss from "@tailwindcss/vite"
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: replace with the production URL. Canonical links and sitemap read it.
-  site: 'http://localhost:4321',
+  // Production URL comes from SITE_URL at build time (set it in the Cloudflare project).
+  site: process.env.SITE_URL ?? 'http://localhost:4321',
   server: {
     allowedHosts: true
   },
