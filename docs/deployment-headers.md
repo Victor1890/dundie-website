@@ -1,17 +1,30 @@
-# Deployment headers
+# Deploying to Cloudflare
 
-The host is not chosen yet, so no `_headers` file ships. When it is, add these.
+The site is static (`dist/`). It deploys to Cloudflare Pages, or to Workers static assets, with no adapter.
 
-| Path | Header | Why |
-| --- | --- | --- |
-| `/_astro/*` | `Cache-Control: public, max-age=31536000, immutable` | Filenames are content-hashed. |
-| `/*.png`, `/*.svg`, `/*.ico` | `Cache-Control: public, max-age=86400` | Icons and logos are not hashed. |
-| `/*` | `X-Content-Type-Options: nosniff` | Blocks MIME sniffing. |
-| `/*` | `Referrer-Policy: strict-origin-when-cross-origin` | Limits referrer leakage. |
-| `/*` | `Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; frame-ancestors 'none'` | Astro inlines CSS and small scripts, so `'unsafe-inline'` is needed unless hashes are generated. |
+## Project settings
 
-Serve over HTTPS, enable Brotli, and redirect `www` to the apex (or the reverse) so only one host is canonical.
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm build` |
+| Output directory | `dist` |
+| Node | `22`, read from `.node-version` |
+| pnpm | read from `packageManager` in `package.json` |
+| Environment variable | `SITE_URL=https://your-domain` (no trailing slash) |
 
-## Before launch
+`SITE_URL` feeds `site` in `astro.config.mjs`, so canonicals, the sitemap, `robots.txt` and the og:image URL all use it. When `CF_PAGES` or `WORKERS_CI` is set, `pnpm build` fails if the canonical still points at `localhost`.
 
-- Set `site` in `astro.config.mjs`, and `site.url` in `src/data/site.ts` to the real domain (`robots.txt` reads `site`).
+Set `SITE_URL` as a Production variable. For Preview deployments, either set it to the preview URL or leave it unset and accept `localhost` canonicals (the build guard will fail, so set it).
+
+## Files Cloudflare reads
+
+- `public/_headers`: security headers, plus `immutable` caching for hashed `/_astro/*` files. The CSP keeps `'unsafe-inline'` because Astro inlines the stylesheet and small scripts.
+- `public/_redirects`: one rule per line, `/old /new 301`.
+
+## After the first deploy
+
+1. Open `/robots.txt` and `/sitemap-index.xml` and check the host in them.
+2. Submit `/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.
+3. Re-scrape the og:image in a link debugger (cards are cached).
+4. Redirect `www` to the apex, or the reverse, with a Cloudflare redirect rule. Only one host should be canonical.
+5. Run `pnpm exec lighthouse https://your-domain/` against the live site.
