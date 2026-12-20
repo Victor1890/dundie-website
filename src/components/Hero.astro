@@ -8,9 +8,7 @@ import { hero } from "@/data/home";
 <section class="px-gutter pt-6 pb-22">
   <div class="mb-14 md:flex flex-wrap items-center justify-between gap-2 text-display leading-none">
     <div class="flex items-center">
-      <span aria-hidden="true" class="font-light tracking-huge text-line">
-        Emma
-      </span>
+      <span aria-hidden="true" data-text="Emma" class="font-light tracking-huge text-line before:content-[attr(data-text)]"></span>
       <Sphere variant="apricot" pulse label="Emma, shown as a soft apricot sphere" class="ml-[-0.2em] size-[1em]">
         <span
           aria-hidden="true"
@@ -22,9 +20,7 @@ import { hero } from "@/data/home";
     </div>
     <div class="flex items-center">
       <Sphere variant="sage" label="You, shown as a small sage sphere" class="z-1 mr-[-0.2em] size-[.46em]" />
-      <span aria-hidden="true" class="font-light tracking-huge text-line">
-        You
-      </span>
+      <span aria-hidden="true" data-text="You" class="font-light tracking-huge text-line before:content-[attr(data-text)]"></span>
     </div>
   </div>
 
