@@ -5,8 +5,7 @@ import tailwindcss from "@tailwindcss/vite"
 
 // https://astro.build/config
 export default defineConfig({
-  // Production URL comes from SITE_URL at build time (set it in the Cloudflare project).
-  site: process.env.SITE_URL ?? 'http://localhost:4321',
+  site: "dundie.victorrosario.dev",
   server: {
     allowedHosts: true
   },
