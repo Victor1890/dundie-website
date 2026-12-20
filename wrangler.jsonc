@@ -1,0 +1,10 @@
+{
+  // Static site: Workers serves ./dist directly, no Worker script and no Astro adapter.
+  "name": "dundie",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
