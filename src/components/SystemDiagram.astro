@@ -17,6 +17,7 @@ const chipKind: Record<BarKind, string> = {
   emma: "bg-ink text-small text-white",
   backchannel: "bg-accent-tint text-small",
 };
+
 const pos = (b: Bar) => `left:${b.left}%;width:${b.width}%`;
 ---
 
@@ -46,7 +47,7 @@ const pos = (b: Bar) => `left:${b.left}%;width:${b.width}%`;
     <div class="flex flex-col gap-2">
       {[
         { who: "You", bars: duplex.you },
-        { who: "Emma", bars: duplex.emma },
+        { who: "Eimy", bars: duplex.emma },
       ].map((row) => (
         <div class="flex flex-wrap items-center gap-2">
           <span class="w-11 text-xs text-muted">{row.who}</span>

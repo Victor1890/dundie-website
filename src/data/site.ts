@@ -1,10 +1,12 @@
 export const site = {
   name: "Dundie",
-  // TODO: production URL. Must match `site` in astro.config.mjs and public/robots.txt.
-  url: "https://example.com",
+  // TODO: production URL. Must match `site` in astro.config.mjs.
+  url: "https://eternal-actions-survival-paths.trycloudflare.com",
   locale: "en",
-  // TODO: add public/og.png (1200x630). The tag points here until the file exists.
-  ogImage: "/og.png",
+  ogImage: "/og-image.png",
+  ogImageAlt: "Dundie: an open-source English teacher you run yourself, with Eimy correcting a spoken sentence.",
+  logo: "/dundie-app-icon-512.png",
+  themeColor: "#fff9ee",
   links: {
     github: "https://github.com/Victor1890/dundie",
     issues: "https://github.com/Victor1890/dundie/issues",

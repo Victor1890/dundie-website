@@ -18,13 +18,17 @@ const { card } = selfHost;
           <button
             type="button"
             aria-expanded={i === 0}
-            class="peer block w-full cursor-pointer text-left text-accordion leading-[1.2] tracking-title text-stone aria-expanded:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="peer block w-full cursor-pointer text-left text-accordion leading-[1.2] tracking-title text-stone transition-colors duration-300 aria-expanded:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
           >
             {a.title}
           </button>
-          <p class="mt-3.5 mb-0 hidden max-w-110 text-base leading-[1.6] text-muted peer-aria-expanded:block">
-            {a.text}
-          </p>
+          <div class="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 ease-out peer-aria-expanded:visible peer-aria-expanded:grid-rows-[1fr] peer-aria-expanded:[&>div>p]:translate-y-0 peer-aria-expanded:[&>div>p]:opacity-100 motion-reduce:transition-none">
+            <div class="min-h-0 overflow-hidden">
+              <p class="mt-3.5 mb-0 max-w-110 -translate-y-1.5 text-base leading-[1.6] text-muted opacity-0 transition-[opacity,translate] duration-300 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none">
+                {a.text}
+              </p>
+            </div>
+          </div>
         </div>
       ))}
     </div>

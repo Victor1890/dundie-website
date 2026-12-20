@@ -1,0 +1,14 @@
+{
+  "name": "Dundie",
+  "short_name": "Dundie",
+  "description": "Open-source AI English teacher you run yourself.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff9ee",
+  "theme_color": "#fff9ee",
+  "icons": [
+    { "src": "/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/dundie-app-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/dundie-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

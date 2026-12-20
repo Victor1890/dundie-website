@@ -17,13 +17,17 @@ const { links = [], action } = Astro.props;
     {links.length > 0 && (
       <nav
         aria-label="Primary"
-        class="flex gap-7.5 text-ui max-nav:order-3 max-nav:mt-2 max-nav:basis-full max-nav:gap-5.5 max-nav:overflow-x-auto max-nav:border-t max-nav:border-line max-nav:whitespace-nowrap"
+        class="text-ui max-nav:order-3 max-nav:mt-2 max-nav:basis-full max-nav:overflow-x-auto max-nav:border-t max-nav:border-line max-nav:whitespace-nowrap"
       >
-        {links.map((l) => (
-          <a href={l.href} class="max-nav:inline-flex max-nav:min-h-11 max-nav:items-center">
-            {l.label}
-          </a>
-        ))}
+        <ul class="m-0 flex list-none gap-7.5 p-0 max-nav:gap-5.5">
+          {links.map((l) => (
+            <li>
+              <a href={l.href} class="inline-block transition-[transform,opacity] duration-150 ease-out active:scale-90 active:opacity-60 max-nav:inline-flex max-nav:min-h-11 max-nav:items-center motion-reduce:transition-none motion-reduce:active:scale-100">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     )}
   </div>

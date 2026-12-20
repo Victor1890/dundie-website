@@ -2,15 +2,14 @@ import type { IconName } from "./icons";
 import { site } from "./site";
 
 export const announcement = {
-  text: "Dundie isn't hosted yet. Clone the repo and run Emma on your own GPU.",
-  cta: { label: "View the repo", href: site.links.github },
+  text: "Dundie isn't hosted yet. Clone the repo and run Eimy on your own GPU.",
 };
 
 export const hero = {
   title: "Stop studying English.",
   accent: "Start speaking it.",
   intro:
-    "Have a real conversation with Emma, your AI English teacher. She listens, replies instantly, and gently fixes your mistakes as you talk.",
+    "Have a real conversation with Eimy, your AI English teacher. She listens, replies instantly, and gently fixes your mistakes as you talk.",
   primary: { label: "See how it works", href: "/#how" },
   secondary: { label: "View on GitHub", href: site.links.github },
 };
@@ -27,16 +26,16 @@ export interface Bar {
 export const system = {
   title: "Built as one system",
   accent: "not three stages.",
-  lead: "Most voice apps chain speech recognition, a language model and text-to-speech, and wait for you to stop talking before they start. Emma runs on a single full-duplex speech model, so she listens and speaks at the same time.",
+  lead: "Most voice apps chain speech recognition, a language model and text-to-speech, and wait for you to stop talking before they start. Eimy runs on a single full-duplex speech model, so she listens and speaks at the same time.",
   cascaded: {
     label: "Cascaded",
-    note: "Emma can't start until every stage has finished.",
+    note: "Eimy can't start until every stage has finished.",
     bars: [
       { label: "You speak", left: 0, width: 34, kind: "you" },
       { label: "ASR", left: 35, width: 9, kind: "stage" },
       { label: "LLM", left: 45, width: 20, kind: "stage" },
       { label: "TTS", left: 66, width: 12, kind: "stage" },
-      { label: "Emma speaks", left: 79, width: 21, kind: "emma" },
+      { label: "Eimy speaks", left: 79, width: 21, kind: "emma" },
     ] satisfies Bar[],
   },
   duplex: {
@@ -48,8 +47,8 @@ export const system = {
     ] satisfies Bar[],
     emma: [
       { label: "uh-huh", left: 14, width: 9, kind: "backchannel" },
-      { label: "Emma speaks", left: 34, width: 25, kind: "emma" },
-      { label: "Emma replies", left: 79, width: 21, kind: "emma" },
+      { label: "Eimy speaks", left: 34, width: 25, kind: "emma" },
+      { label: "Eimy replies", left: 79, width: 21, kind: "emma" },
     ] satisfies Bar[],
     interruptAt: 58,
   },
@@ -65,8 +64,8 @@ export interface Word {
 export const transcript = {
   title: "A conversation,",
   accent: "not a lesson.",
-  lead: "Emma keeps the call moving and tucks the correction into her reply, so you never lose your train of thought.",
-  agent: { name: "Emma", role: "English teacher · Live call", time: "02:14" },
+  lead: "Eimy keeps the call moving and tucks the correction into her reply, so you never lose your train of thought.",
+  agent: { name: "Eimy", role: "English teacher · Live call", time: "02:14" },
   learner: [
     { t: "Yesterday" },
     { t: "I" },
@@ -112,12 +111,12 @@ export interface IconCard {
 export const steps = {
   title: "Three steps",
   accent: "to speaking.",
-  lead: "No lesson plan, no script. Just talk and Emma follows.",
+  lead: "No lesson plan, no script. Just talk and Eimy follows.",
   items: [
     {
       icon: "call",
       title: "Open a call",
-      text: "One step and Emma picks up right away. Allow your microphone and you're in.",
+      text: "One step and Eimy picks up right away. Allow your microphone and you're in.",
     },
     {
       icon: "mic",
@@ -127,20 +126,20 @@ export const steps = {
     {
       icon: "doc",
       title: "Get corrections and a saved transcript",
-      text: "Emma fixes mistakes as you go, right inside the conversation. Saved transcripts are coming later.",
+      text: "Eimy fixes mistakes as you go, right inside the conversation. Saved transcripts are coming later.",
     },
   ] satisfies IconCard[],
 };
 
 export const model = {
   title: "PersonaPlex 7B",
-  accent: "The model behind Emma.",
-  lead: "Open weights from NVIDIA, built on the Moshi architecture. One 7B-parameter transformer models your audio and Emma's audio at the same time, with no hand-off between recognition, reasoning and speech.",
+  accent: "The model behind Eimy.",
+  lead: "Open weights from NVIDIA, built on the Moshi architecture. One 7B-parameter transformer models your audio and Eimy's audio at the same time, with no hand-off between recognition, reasoning and speech.",
   paper: { label: "Read the paper", href: site.links.paper },
   prompts: {
     title: "Steered by two prompts",
-    text: "A text prompt sets Emma's role. An audio sample sets her voice. The model follows both while it listens, and Dundie sets both for you.",
-    role: { label: "Role prompt", sample: "You are Emma, a patient English teacher. Keep it conversational." },
+    text: "A text prompt sets Eimy's role. An audio sample sets her voice. The model follows both while it listens, and Dundie sets both for you.",
+    role: { label: "Role prompt", sample: "You are Eimy, a patient English teacher. Keep it conversational." },
     voice: {
       label: "Voice prompt",
       /** Bar heights in px; `true` bars use the accent colour. */
@@ -182,13 +181,13 @@ export const features = {
     {
       icon: "wave",
       title: "Real conversation, no waiting",
-      text: "Emma answers the moment you pause. The line is full-duplex, so you can interrupt her mid-sentence, just like you would with a real person.",
+      text: "Eimy answers the moment you pause. The line is full-duplex, so you can interrupt her mid-sentence, just like you would with a real person.",
       tag: "full duplex · listens while speaking",
     },
     {
       icon: "chat",
       title: "Corrections that don't break the flow",
-      text: "Mistakes are fixed gently inside Emma's reply, never as a red-pen interruption. You keep talking and the lesson rides along.",
+      text: "Mistakes are fixed gently inside Eimy's reply, never as a red-pen interruption. You keep talking and the lesson rides along.",
       tag: "in-reply fixes · shown as chips",
     },
     {
@@ -209,7 +208,7 @@ export const features = {
 export const selfHost = {
   title: "Run Dundie",
   accent: "on your own GPU.",
-  lead: "Point the client at your own PersonaPlex server and Emma runs on hardware you control.",
+  lead: "Point the client at your own PersonaPlex server and Eimy runs on hardware you control.",
   items: [
     {
       title: "One command",
@@ -221,21 +220,21 @@ export const selfHost = {
     },
     {
       title: "Open from top to bottom",
-      text: "Client, relay and model are open. Read it, fork it, change Emma’s role prompt, and ship your own teacher.",
+      text: "Client, relay and model are open. Read it, fork it, change Eimy’s role prompt, and ship your own teacher.",
     },
   ],
   card: {
     title: "Model",
-    note: "Emma always runs on this model. There is nothing to choose.",
+    note: "Eimy always runs on this model. There is nothing to choose.",
     model: "PersonaPlex-7B-v1",
-    footnote: "No prompts to write. Emma is already set up as your English teacher.",
+    footnote: "No prompts to write. Eimy is already set up as your English teacher.",
   },
 };
 
 export const roles = {
-  title: "Emma's teaching prompt",
+  title: "Eimy's teaching prompt",
   accent: "is plain text, set in code.",
-  lead: "In the app, Emma always runs one fixed English-teacher prompt. Learners don't write or change it. If you self-host Dundie, you can edit it in the code. Pick an example to see how a developer might tune her.",
+  lead: "In the app, Eimy always runs one fixed English-teacher prompt. Learners don't write or change it. If you self-host Dundie, you can edit it in the code. Pick an example to see how a developer might tune her.",
   tabsLabel: "Example teacher prompts for developers",
   panelLabel: "Example prompt, set in code",
   items: [
@@ -243,31 +242,31 @@ export const roles = {
       label: "Everyday chat",
       text: "Relaxed small talk about food, weekends and work. Short sentences, lots of follow-up questions.",
       prompt:
-        "You are Emma, a friendly English teacher. Chat about daily life, keep your sentences short, and ask a follow-up question after every answer.",
+        "You are Eimy, a friendly English teacher. Chat about daily life, keep your sentences short, and ask a follow-up question after every answer.",
     },
     {
       label: "Interview practice",
-      text: "Emma coaches you through the answers you freeze on, one question at a time.",
+      text: "Eimy coaches you through the answers you freeze on, one question at a time.",
       prompt:
-        "You are Emma, an English teacher. Help the learner practice answering job interview questions in English. Ask one question at a time, wait for the full answer, then give gentle feedback.",
+        "You are Eimy, an English teacher. Help the learner practice answering job interview questions in English. Ask one question at a time, wait for the full answer, then give gentle feedback.",
     },
     {
       label: "Travel English",
-      text: "Emma teaches the phrases for checking in, ordering and asking for directions.",
+      text: "Eimy teaches the phrases for checking in, ordering and asking for directions.",
       prompt:
-        "You are Emma, an English teacher. Help the learner practice English for travel: checking in, ordering food and asking for directions. Teach useful phrases and correct gently.",
+        "You are Eimy, an English teacher. Help the learner practice English for travel: checking in, ordering food and asking for directions. Teach useful phrases and correct gently.",
     },
     {
       label: "Work English",
-      text: "Practice giving updates and disagreeing politely, out loud, with Emma coaching.",
+      text: "Practice giving updates and disagreeing politely, out loud, with Eimy coaching.",
       prompt:
-        "You are Emma, an English teacher. Help the learner practice work English: giving a short update and disagreeing politely. Ask follow-up questions and suggest clearer wording.",
+        "You are Eimy, an English teacher. Help the learner practice work English: giving a short update and disagreeing politely. Ask follow-up questions and suggest clearer wording.",
     },
     {
       label: "Listening",
       text: "No face to read, just voices. A good way to train listening speed.",
       prompt:
-        "You are Emma, an English teacher. Speak at a natural pace, check the learner understood, and repeat or rephrase when they ask.",
+        "You are Eimy, an English teacher. Speak at a natural pace, check the learner understood, and repeat or rephrase when they ask.",
     },
   ],
 };
@@ -295,7 +294,7 @@ export const openSource = {
 export const faqSection = { title: "Frequently", accent: " asked questions" };
 
 export const finalCta = {
-  title: "Run Emma on your own",
+  title: "Run Eimy on your own",
   accent: "machine.",
   cta: { label: "View on GitHub", href: site.links.github },
   note: "Open source · MIT License",

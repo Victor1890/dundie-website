@@ -8,9 +8,9 @@ export interface PageMeta {
 export const pages: PageMeta[] = [
   {
     path: "/",
-    title: "Dundie | Practice speaking English with Emma",
+    title: "Dundie | Practice speaking English with Eimy",
     description:
-      "Talk with Emma, an open-source AI English teacher. She listens, replies instantly and fixes your mistakes as you speak. Run it on your own GPU.",
+      "Talk with Eimy, an open-source AI English teacher. She listens, replies instantly and fixes your mistakes as you speak. Run it on your own GPU.",
   },
   {
     path: "/privacy",
