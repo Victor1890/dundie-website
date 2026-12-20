@@ -1,6 +1,6 @@
 export const site = {
   name: "Dundie",
-  // TODO: production URL. Must match `site` in astro.config.mjs and public/robots.txt.
+  // TODO: production URL. Must match `site` in astro.config.mjs.
   url: "https://eternal-actions-survival-paths.trycloudflare.com",
   locale: "en",
   ogImage: "/og-image.png",

@@ -14,4 +14,4 @@ Serve over HTTPS, enable Brotli, and redirect `www` to the apex (or the reverse)
 
 ## Before launch
 
-- Set `site` in `astro.config.mjs`, `site.url` in `src/data/site.ts` and the `Sitemap:` line in `public/robots.txt` to the real domain.
+- Set `site` in `astro.config.mjs`, and `site.url` in `src/data/site.ts` to the real domain (`robots.txt` reads `site`).
