@@ -5,16 +5,18 @@ import { TITLE_MAX, DESCRIPTION_MIN, DESCRIPTION_MAX } from "../src/lib/seo.ts";
 
 const errors = [];
 const titles = new Set();
-const sitemap = existsSync("dist/sitemap.xml.xml") ? "" : readFileSync("dist/sitemap.xml", "utf8");
+const sitemap = existsSync("dist/sitemap.xml") ? readFileSync("dist/sitemap.xml", "utf8") : "";
+const fileOf = (path) => `dist${path === "/" ? "" : path}/index.html`;
+const idsOf = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 
 for (const { path } of pages) {
-  const file = `dist${path === "/" ? "" : path}/index.html`;
+  const file = fileOf(path);
   if (!existsSync(file)) { errors.push(`${path}: missing ${file}`); continue; }
   const html = readFileSync(file, "utf8");
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1]?.trim();
   const desc = html.match(/<meta name="description" content="(.*?)"/s)?.[1];
   if (!title) errors.push(`${path}: no title`);
-  else if (title.length > TITLE_MAX) errors.push(`${path}: title too long`);
+  else if (title.length > TITLE_MAX) errors.push(`${path}: title too long (${title.length})`);
   else if (titles.has(title)) errors.push(`${path}: duplicate title`);
   else titles.add(title);
   if (!desc) errors.push(`${path}: no description`);
@@ -22,7 +24,21 @@ for (const { path } of pages) {
   if (!/<link rel="canonical"/.test(html)) errors.push(`${path}: no canonical`);
   const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) errors.push(`${path}: ${h1} h1`);
-  if (!sitemap.includes(`<loc>`) || !sitemap.includes(path === "/" ? "/</loc>" : `${path}</loc>`)) errors.push(`${path}: not in sitemap`);
+  if (!sitemap.includes(path === "/" ? "/</loc>" : `${path}</loc>`)) errors.push(`${path}: not in sitemap`);
+
+  // Duplicate ids break anchors and aria references.
+  const ids = idsOf(html);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) errors.push(`${path}: duplicate id "${id}"`);
+
+  // Every internal link with a #hash must hit an id on its target page.
+  for (const [, href] of html.matchAll(/<a [^>]*href="([^"]*#[^"]+)"/g)) {
+    const [target, hash] = href.split("#");
+    const targetPath = target === "" ? path : target;
+    const tFile = fileOf(targetPath);
+    if (target.startsWith("http")) continue;
+    if (!existsSync(tFile)) { errors.push(`${path}: link ${href} -> missing page`); continue; }
+    if (!idsOf(readFileSync(tFile, "utf8")).includes(hash)) errors.push(`${path}: link ${href} -> no id "${hash}"`);
+  }
 }
 if (!existsSync("dist/404.html")) errors.push("missing 404.html");
 
