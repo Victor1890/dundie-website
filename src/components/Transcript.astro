@@ -83,45 +83,57 @@ const label = "m-0 mb-2 text-xs font-medium tracking-label text-muted uppercase"
 </section>
 
 <script>
-  // Highlights one word at a time to suggest a live call. Static when motion is reduced.
-  const root = document.querySelector<HTMLElement>("[data-transcript]");
-  if (root) {
-    const words = [...root.querySelectorAll<HTMLElement>("[data-w]")];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const btn = root.querySelector<HTMLButtonElement>("[data-pause]")!;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    let paused = false;
-    let i = -2;
+  // Re-run after every view transition: the old page's listeners are gone with its DOM.
+  document.addEventListener("astro:page-load", () => {
+    // Highlights one word at a time to suggest a live call. Static when motion is reduced.
+    const root = document.querySelector<HTMLElement>("[data-transcript]");
+    if (root) {
+      const words = [...root.querySelectorAll<HTMLElement>("[data-w]")];
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      const btn = root.querySelector<HTMLButtonElement>("[data-pause]")!;
+      let timer: ReturnType<typeof setInterval> | undefined;
+      let paused = false;
+      let i = -2;
 
-    const paint = (i: number) => words.forEach((w, k) => (w.dataset.s = k === i ? "cur" : k < i ? "past" : "future"));
+      const paint = (i: number) => words.forEach((w, k) => (w.dataset.s = k === i ? "cur" : k < i ? "past" : "future"));
 
-    const run = () => {
-      clearInterval(timer);
-      timer = setInterval(() => {
-        i = i + 1 > words.length + 8 ? -3 : i + 1;
+      const run = () => {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          i = i + 1 > words.length + 8 ? -3 : i + 1;
+          paint(i);
+        }, 320);
+      };
+
+      const start = () => {
+        clearInterval(timer);
+        btn.hidden = reduce.matches;
+        if (reduce.matches) return paint(999);
+        i = -2;
         paint(i);
-      }, 320);
-    };
+        if (!paused) run();
+      };
 
-    const start = () => {
-      clearInterval(timer);
-      btn.hidden = reduce.matches;
-      if (reduce.matches) return paint(999);
-      i = -2;
-      paint(i);
-      if (!paused) run();
-    };
+      // Pause freezes the current word; Play resumes from it. Satisfies WCAG 2.2.2.
+      btn.addEventListener("click", () => {
+        paused = !paused;
+        btn.setAttribute("aria-pressed", String(paused));
+        btn.textContent = paused ? "Play" : "Pause";
+        if (paused) clearInterval(timer);
+        else run();
+      });
 
-    // Pause freezes the current word; Play resumes from it. Satisfies WCAG 2.2.2.
-    btn.addEventListener("click", () => {
-      paused = !paused;
-      btn.setAttribute("aria-pressed", String(paused));
-      btn.textContent = paused ? "Play" : "Pause";
-      if (paused) clearInterval(timer);
-      else run();
-    });
-
-    reduce.addEventListener("change", start);
-    start();
-  }
+      reduce.addEventListener("change", start);
+      // Stop the timer when this page is swapped out.
+      document.addEventListener(
+        "astro:before-swap",
+        () => {
+          clearInterval(timer);
+          reduce.removeEventListener("change", start);
+        },
+        { once: true },
+      );
+      start();
+    }
+  });
 </script>

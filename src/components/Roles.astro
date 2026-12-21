@@ -50,69 +50,72 @@ const first = roles.items[0]!;
 </section>
 
 <script>
-  interface Role {
-    label: string;
-    text: string;
-    prompt: string;
-  }
-  const root = document.querySelector<HTMLElement>("[data-roles]");
-  if (root) {
-    const items: Role[] = JSON.parse(root.dataset.roles ?? "[]");
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-    const panel = root.querySelector<HTMLElement>("[role=tabpanel]")!;
-    const title = root.querySelector<HTMLElement>("[data-role-title]")!;
-    const text = root.querySelector<HTMLElement>("[data-role-text]")!;
-    const prompt = root.querySelector<HTMLElement>("[data-role-prompt]")!;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: ReturnType<typeof setInterval> | undefined;
+  // Re-run after every view transition: the old page's listeners are gone with its DOM.
+  document.addEventListener("astro:page-load", () => {
+    interface Role {
+      label: string;
+      text: string;
+      prompt: string;
+    }
+    const root = document.querySelector<HTMLElement>("[data-roles]");
+    if (root) {
+      const items: Role[] = JSON.parse(root.dataset.roles ?? "[]");
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+      const panel = root.querySelector<HTMLElement>("[role=tabpanel]")!;
+      const title = root.querySelector<HTMLElement>("[data-role-title]")!;
+      const text = root.querySelector<HTMLElement>("[data-role-text]")!;
+      const prompt = root.querySelector<HTMLElement>("[data-role-prompt]")!;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      let timer: ReturnType<typeof setInterval> | undefined;
 
-    const select = (k: number) => {
-      const role = items[k]!;
-      tabs.forEach((t, j) => {
-        t.setAttribute("aria-selected", String(j === k));
-        t.tabIndex = j === k ? 0 : -1;
-      });
-      panel.setAttribute("aria-labelledby", `role-tab-${k}`);
-      title.textContent = role.label;
-      text.textContent = role.text;
+      const select = (k: number) => {
+        const role = items[k]!;
+        tabs.forEach((t, j) => {
+          t.setAttribute("aria-selected", String(j === k));
+          t.tabIndex = j === k ? 0 : -1;
+        });
+        panel.setAttribute("aria-labelledby", `role-tab-${k}`);
+        title.textContent = role.label;
+        text.textContent = role.text;
 
-      clearInterval(timer);
-      if (reduce.matches) {
-        prompt.textContent = role.prompt;
-        return;
-      }
-      // Type the prompt out, 4 characters per tick.
-      let n = 0;
-      prompt.textContent = "\u258D";
-      timer = setInterval(() => {
-        n += 4;
-        if (n >= role.prompt.length) {
-          clearInterval(timer);
+        clearInterval(timer);
+        if (reduce.matches) {
           prompt.textContent = role.prompt;
           return;
         }
-        prompt.textContent = role.prompt.slice(0, n) + "\u258D";
-      }, 22);
-    };
+        // Type the prompt out, 4 characters per tick.
+        let n = 0;
+        prompt.textContent = "\u258D";
+        timer = setInterval(() => {
+          n += 4;
+          if (n >= role.prompt.length) {
+            clearInterval(timer);
+            prompt.textContent = role.prompt;
+            return;
+          }
+          prompt.textContent = role.prompt.slice(0, n) + "\u258D";
+        }, 22);
+      };
 
-    tabs.forEach((t, k) => {
-      t.addEventListener("click", () => select(k));
-      t.addEventListener("keydown", (e) => {
-        const next =
-          e.key === "ArrowRight"
-            ? (k + 1) % tabs.length
-            : e.key === "ArrowLeft"
-              ? (k - 1 + tabs.length) % tabs.length
-              : e.key === "Home"
-                ? 0
-                : e.key === "End"
-                  ? tabs.length - 1
-                  : -1;
-        if (next < 0) return;
-        e.preventDefault();
-        select(next);
-        tabs[next]!.focus();
+      tabs.forEach((t, k) => {
+        t.addEventListener("click", () => select(k));
+        t.addEventListener("keydown", (e) => {
+          const next =
+            e.key === "ArrowRight"
+              ? (k + 1) % tabs.length
+              : e.key === "ArrowLeft"
+                ? (k - 1 + tabs.length) % tabs.length
+                : e.key === "Home"
+                  ? 0
+                  : e.key === "End"
+                    ? tabs.length - 1
+                    : -1;
+          if (next < 0) return;
+          e.preventDefault();
+          select(next);
+          tabs[next]!.focus();
+        });
       });
-    });
-  }
+    }
+  });
 </script>
