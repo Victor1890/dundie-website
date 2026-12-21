@@ -45,13 +45,16 @@ import { faqSection } from "@/data/home";
 </section>
 
 <script>
-  // Each question toggles on its own. Open state lives in aria-expanded; CSS does the rest.
-  document.querySelectorAll<HTMLElement>("[data-faq] button").forEach((b) =>
-    b.addEventListener("click", () => {
-      const open = b.getAttribute("aria-expanded") !== "true";
-      b.setAttribute("aria-expanded", String(open));
-      // Collapsed answers stay out of the accessibility tree and find-in-page focus.
-      document.getElementById(b.getAttribute("aria-controls")!)!.inert = !open;
-    }),
-  );
+  // Re-run after every view transition: the old page's listeners are gone with its DOM.
+  document.addEventListener("astro:page-load", () => {
+    // Each question toggles on its own. Open state lives in aria-expanded; CSS does the rest.
+    document.querySelectorAll<HTMLElement>("[data-faq] button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const open = b.getAttribute("aria-expanded") !== "true";
+        b.setAttribute("aria-expanded", String(open));
+        // Collapsed answers stay out of the accessibility tree and find-in-page focus.
+        document.getElementById(b.getAttribute("aria-controls")!)!.inert = !open;
+      }),
+    );
+  });
 </script>

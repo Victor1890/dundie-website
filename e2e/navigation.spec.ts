@@ -32,3 +32,19 @@ test("unknown url shows the 404 page", async ({ page }) => {
   const res = await page.goto("/does-not-exist");
   expect(res?.status()).toBe(404);
 });
+
+test("page scripts still work after a view transition", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => ((window as unknown as { __kept: boolean }).__kept = true));
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+  await expect(page).toHaveURL(/\/privacy\/?$/);
+  await page.getByRole("link", { name: "← Back to home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  // The window survived, so this was a client-side swap, not a full reload.
+  expect(await page.evaluate(() => (window as unknown as { __kept?: boolean }).__kept)).toBe(true);
+  const q = page.getByRole("button", { name: "Can I try Dundie today?" });
+  await q.click();
+  await expect(q).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("tab", { name: "Travel English" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("travel", { timeout: 5000 });
+});

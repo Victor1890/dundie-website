@@ -53,11 +53,14 @@ const { card } = selfHost;
 </section>
 
 <script>
-  // One open item at a time. Open state lives in aria-expanded; CSS does the rest.
-  document.querySelectorAll<HTMLElement>("[data-accordion]").forEach((root) => {
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>("button")];
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => buttons.forEach((o) => o.setAttribute("aria-expanded", String(o === b)))),
-    );
+  // Re-run after every view transition: the old page's listeners are gone with its DOM.
+  document.addEventListener("astro:page-load", () => {
+    // One open item at a time. Open state lives in aria-expanded; CSS does the rest.
+    document.querySelectorAll<HTMLElement>("[data-accordion]").forEach((root) => {
+      const buttons = [...root.querySelectorAll<HTMLButtonElement>("button")];
+      buttons.forEach((b) =>
+        b.addEventListener("click", () => buttons.forEach((o) => o.setAttribute("aria-expanded", String(o === b)))),
+      );
+    });
   });
 </script>
