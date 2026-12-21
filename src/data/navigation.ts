@@ -28,7 +28,6 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "GitHub", href: site.links.github },
       { label: "PersonaPlex", href: site.links.huggingface },
-      { label: "Paper", href: site.links.paper },
     ],
   },
   {
