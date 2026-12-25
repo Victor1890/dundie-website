@@ -162,14 +162,42 @@ export const model = {
   },
   benchmark: {
     title: "Benchmark results",
-    text: "The numbers behind a conversation that doesn't miss a beat.",
-    rows: [
-      { label: "Backchannel latency", value: "0.170s" },
-      { label: "Interruption latency", value: "0.240s" },
-      { label: "Smooth turn-taking", value: "0.95" },
+    text: "Same 4-bit model and server, a different GPU path on each machine.",
+    pickerLabel: "Hardware",
+    /** Figures come from the ADR linked in `source`. Speed is 80 ms divided by the time per frame. */
+    platforms: [
+      {
+        id: "nvidia",
+        label: "NVIDIA",
+        flow: ["Rust + Candle", "CUDA", "RTX 3060"],
+        stats: [
+          { label: "Per 80 ms of audio", value: "29 ms" },
+          { label: "Speed vs real time", value: "2.8×" },
+        ],
+        details: [
+          { label: "GPU memory", value: "4,918 MiB" },
+          { label: "Tested on", value: "RTX 3060 Laptop, Linux" },
+        ],
+      },
+      {
+        id: "apple",
+        label: "Apple silicon",
+        flow: ["Rust + Candle", "Metal", "M4 GPU"],
+        stats: [
+          { label: "Per 80 ms of audio", value: "~38 ms" },
+          { label: "Speed vs real time", value: "2.1×" },
+        ],
+        details: [
+          { label: "GPU memory", value: "Not measured yet" },
+          { label: "Tested on", value: "M4 Pro, macOS" },
+        ],
+      },
     ],
-    source:
-      "Full-Duplex-Bench, released PersonaPlex-7B-v1 checkpoint, as reported by NVIDIA (arXiv 2602.06053). Model results, not measurements of Dundie.",
+    note: "Measured on Dundie's own model server. Under 80 ms keeps up with live speech.",
+    source: {
+      label: "Source",
+      href: `${site.links.github}/blob/HEAD/docs/adr/0004-rust-model-server-on-linux.md`,
+    },
   },
 };
 
