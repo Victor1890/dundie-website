@@ -21,6 +21,14 @@ test("role tabs switch the prompt", async ({ page }) => {
   await expect(page.getByRole("tabpanel")).toContainText("travel", { timeout: 5000 });
 });
 
+test("benchmark picker switches the hardware", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("M4 Pro, macOS", { exact: true })).toBeVisible();
+  await page.getByRole("radio", { name: "Apple silicon" }).press("ArrowLeft");
+  await expect(page.getByText("RTX 3060 Laptop, Linux", { exact: true })).toBeVisible();
+  await expect(page.getByText("M4 Pro, macOS", { exact: true })).toBeHidden();
+});
+
 test("privacy page is reachable from the footer", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();

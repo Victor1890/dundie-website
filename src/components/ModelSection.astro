@@ -7,6 +7,11 @@ const { prompts, benchmark } = model;
 const tile =
   "box-border flex min-h-47.5 min-w-0 grow shrink basis-45 flex-col justify-between rounded-tile bg-sand p-4.5";
 const pill = "self-start rounded-full border border-line bg-white px-3 py-1.5 text-small";
+/** The checked radio shows its panel, no script needed. Tailwind needs the full class names. */
+const showWhenChecked: Record<string, string> = {
+  nvidia: "group-has-[[value=nvidia]:checked]/bench:flex",
+  apple: "group-has-[[value=apple]:checked]/bench:flex",
+};
 ---
 
 <section class="sec">
@@ -44,20 +49,65 @@ const pill = "self-start rounded-full border border-line bg-white px-3 py-1.5 te
       </div>
     </div>
 
-    <div class="card box-border flex min-w-0 grow shrink basis-80 flex-col justify-between gap-7 p-7">
+    <div class="group/bench card box-border flex min-w-0 grow shrink basis-80 flex-col justify-between gap-7 p-7">
       <div>
         <h3 class="m-0 mb-1.5 text-card-title font-medium tracking-snug">{benchmark.title}</h3>
-        <p class="m-0 text-ui leading-[1.55] text-muted">{benchmark.text}</p>
+        <p class="m-0 mb-5 text-ui leading-[1.55] text-muted">{benchmark.text}</p>
+        <fieldset class="m-0 flex min-w-0 gap-1 rounded-full border-0 bg-sand p-1">
+          <legend class="sr-only">{benchmark.pickerLabel}</legend>
+          {benchmark.platforms.map((p) => (
+            <label class="relative flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-3 text-center text-ui font-medium text-muted transition-colors hover:text-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink motion-reduce:transition-none">
+              <input class="sr-only" type="radio" name="benchmark" value={p.id} checked={p.id === "apple"} />
+              {p.label}
+            </label>
+          ))}
+        </fieldset>
       </div>
-      <dl class="m-0 flex flex-col">
-        {benchmark.rows.map((r) => (
-          <div class="flex items-baseline justify-between gap-4 border-t border-dotted border-line py-4 last:border-b">
-            <dt class="text-ui text-muted">{r.label}</dt>
-            <dd class="m-0 text-4xl font-normal tracking-display">{r.value}</dd>
+      <div class="flex flex-col gap-5">
+        {benchmark.platforms.map((p) => (
+          <div data-bench={p.id} class:list={["hidden flex-col gap-5", showWhenChecked[p.id]]}>
+            <div class="flex items-center gap-2 text-sm">
+              {p.flow.map((step, i) => (
+                <>
+                  {i > 0 && (
+                    <span aria-hidden="true" class="text-stone">
+                      →
+                    </span>
+                  )}
+                  <span
+                    class:list={[
+                      "min-w-0 flex-1 rounded-chip px-1.5 py-2.5 text-center",
+                      i === p.flow.length - 1 ? "bg-accent-tint" : "bg-sand",
+                    ]}
+                  >
+                    {step}
+                  </span>
+                </>
+              ))}
+            </div>
+            <dl class="m-0 flex flex-col">
+              {p.stats.map((r) => (
+                <div class="flex items-baseline justify-between gap-4 border-t border-dotted border-rule py-3">
+                  <dt class="text-ui text-muted">{r.label}</dt>
+                  <dd class="m-0 text-right text-4xl font-normal tracking-display whitespace-nowrap">{r.value}</dd>
+                </div>
+              ))}
+              {p.details.map((r) => (
+                <div class="flex items-baseline justify-between gap-4 border-t border-dotted border-rule py-3">
+                  <dt class="text-ui text-muted">{r.label}</dt>
+                  <dd class="m-0 text-right text-ui">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         ))}
-      </dl>
-      <p class="m-0 text-small leading-normal text-muted">{benchmark.source}</p>
+        <p class="m-0 text-small leading-normal text-muted">
+          {benchmark.note}{" "}
+          <a class="text-ink underline" href={benchmark.source.href}>
+            {benchmark.source.label}
+          </a>
+        </p>
+      </div>
     </div>
   </div>
 </section>
