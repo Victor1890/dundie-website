@@ -7,7 +7,7 @@ const { prompts, benchmark } = model;
 const tile =
   "box-border flex min-h-47.5 min-w-0 grow shrink basis-45 flex-col justify-between rounded-tile bg-sand p-4.5";
 const pill = "self-start rounded-full border border-line bg-white px-3 py-1.5 text-small";
-/** The checked radio shows its panel, no script needed. Tailwind needs the full class names. */
+
 const showWhenChecked: Record<string, string> = {
   nvidia: "group-has-[[value=nvidia]:checked]/bench:flex",
   apple: "group-has-[[value=apple]:checked]/bench:flex",
@@ -113,9 +113,7 @@ const showWhenChecked: Record<string, string> = {
 </section>
 
 <script>
-  // Re-run after every view transition: the old page's radios are gone with its DOM.
   document.addEventListener("astro:page-load", () => {
-    // Apple silicon is checked in the markup. The user agent cannot tell an Intel Mac apart, so it gets that too.
     const nvidia = document.querySelector<HTMLInputElement>("[name=benchmark][value=nvidia]");
     if (nvidia && !/Mac|iPhone|iPad/.test(navigator.userAgent)) nvidia.checked = true;
   });
