@@ -111,3 +111,12 @@ const showWhenChecked: Record<string, string> = {
     </div>
   </div>
 </section>
+
+<script>
+  // Re-run after every view transition: the old page's radios are gone with its DOM.
+  document.addEventListener("astro:page-load", () => {
+    // Apple silicon is checked in the markup. The user agent cannot tell an Intel Mac apart, so it gets that too.
+    const nvidia = document.querySelector<HTMLInputElement>("[name=benchmark][value=nvidia]");
+    if (nvidia && !/Mac|iPhone|iPad/.test(navigator.userAgent)) nvidia.checked = true;
+  });
+</script>

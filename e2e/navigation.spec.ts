@@ -21,13 +21,23 @@ test("role tabs switch the prompt", async ({ page }) => {
   await expect(page.getByRole("tabpanel")).toContainText("travel", { timeout: 5000 });
 });
 
-test("benchmark picker switches the hardware", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByText("M4 Pro, macOS", { exact: true })).toBeVisible();
-  await page.getByRole("radio", { name: "Apple silicon" }).press("ArrowLeft");
-  await expect(page.getByText("RTX 3060 Laptop, Linux", { exact: true })).toBeVisible();
-  await expect(page.getByText("M4 Pro, macOS", { exact: true })).toBeHidden();
-});
+for (const [os, userAgent, own, other] of [
+  ["macOS", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "Apple silicon", "NVIDIA"],
+  ["Windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "NVIDIA", "Apple silicon"],
+  ["Linux", "Mozilla/5.0 (X11; Linux x86_64)", "NVIDIA", "Apple silicon"],
+] as const) {
+  test.describe(`benchmark on ${os}`, () => {
+    test.use({ userAgent });
+    test("opens on the visitor's hardware and still switches", async ({ page }) => {
+      const testedOn = { "Apple silicon": "M4 Pro, macOS", NVIDIA: "RTX 3060 Laptop, Linux" };
+      await page.goto("/");
+      await expect(page.getByText(testedOn[own], { exact: true })).toBeVisible();
+      await page.getByRole("radio", { name: own }).press("ArrowLeft");
+      await expect(page.getByText(testedOn[other], { exact: true })).toBeVisible();
+      await expect(page.getByText(testedOn[own], { exact: true })).toBeHidden();
+    });
+  });
+}
 
 test("privacy page is reachable from the footer", async ({ page }) => {
   await page.goto("/");
