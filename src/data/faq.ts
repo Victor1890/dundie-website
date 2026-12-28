@@ -12,7 +12,7 @@ export const faq: FaqEntry[] = [
   {
     question: "Can I try Dundie today?",
     answer:
-      "Not as a hosted app. Dundie has no live version yet, only the open-source code on GitHub. If you have a suitable NVIDIA GPU, you can clone the repo and run Eimy on your own machine.",
+      "Not as a hosted app. Dundie has no live version yet, only the open-source code on GitHub. If you have an NVIDIA GPU on Linux or an Apple silicon Mac, you can clone the repo and run Eimy on your own machine.",
   },
   {
     question: "Which model powers Eimy?",
@@ -32,7 +32,7 @@ export const faq: FaqEntry[] = [
   {
     question: "What hardware do I need to run Eimy?",
     answer:
-      "An NVIDIA GPU with CUDA. PersonaPlex is built for NVIDIA GPUs, and NVIDIA lists A100 and H100 cards on Linux as supported, tested on an A100 with 80 GB. If your GPU runs short on memory, the setup has a CPU offload option, which will be slower. Without an NVIDIA GPU, do not expect Eimy to run in real time. Check the repo README for current requirements before you start.",
+      "Linux with an NVIDIA GPU that has 6 GB of memory, or an Apple silicon Mac. Dundie’s model server runs a 4-bit version of PersonaPlex through CUDA or Metal. It kept up with live speech on an RTX 3060 Laptop and an M4 Pro, the two machines tested so far. Check the repo README for current requirements before you start.",
   },
   {
     question: "Where does my audio go?",
@@ -47,7 +47,7 @@ export const faq: FaqEntry[] = [
   {
     question: "How were the latency numbers measured?",
     answer:
-      "They are NVIDIA’s reported Full-Duplex-Bench results for the released PersonaPlex-7B-v1 checkpoint, from the PersonaPlex paper. They describe the model, not Dundie’s network or your hardware.",
+      "They are the time Dundie’s own model server takes to process 80 ms of audio, measured on an RTX 3060 Laptop and an M4 Pro. Under 80 ms keeps up with live speech. They do not include your network, and other hardware will give different numbers.",
   },
   {
     question: "What licenses apply?",

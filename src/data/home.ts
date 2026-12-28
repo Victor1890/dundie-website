@@ -162,14 +162,43 @@ export const model = {
   },
   benchmark: {
     title: "Benchmark results",
-    text: "The numbers behind a conversation that doesn't miss a beat.",
-    rows: [
-      { label: "Backchannel latency", value: "0.170s" },
-      { label: "Interruption latency", value: "0.240s" },
-      { label: "Smooth turn-taking", value: "0.95" },
+    text: "Same 4-bit model and server, a different GPU path on each machine.",
+    pickerLabel: "Hardware",
+    platforms: [
+      {
+        id: "nvidia",
+        label: "RTX 3060 Laptop",
+        flow: ["Rust + Candle", "CUDA", "RTX 3060"],
+        stats: [
+          { label: "Per 80 ms of audio", value: "~30 ms" },
+          { label: "Speed vs real time", value: "2.7×" },
+        ],
+        details: [
+          { label: "Call start", value: "2.3 s" },
+          { label: "Memory in a call", value: "4.8 GB on the GPU" },
+          { label: "Tested on", value: "RTX 3060 Laptop, Linux" },
+        ],
+      },
+      {
+        id: "apple",
+        label: "M4 Pro",
+        flow: ["Rust + Candle", "Metal", "M4 GPU"],
+        stats: [
+          { label: "Per 80 ms of audio", value: "36 ms" },
+          { label: "Speed vs real time", value: "2.2×" },
+        ],
+        details: [
+          { label: "Call start", value: "3.2 s" },
+          { label: "Memory in a call", value: "6.0 GB, shared by CPU and GPU" },
+          { label: "Tested on", value: "M4 Pro, macOS" },
+        ],
+      },
     ],
-    source:
-      "Full-Duplex-Bench, released PersonaPlex-7B-v1 checkpoint, as reported by NVIDIA (arXiv 2602.06053). Model results, not measurements of Dundie.",
+    note: "Measured on Dundie's own model server. Under 80 ms keeps up with live speech.",
+    source: {
+      label: "Source",
+      href: `${site.links.github}/blob/HEAD/server-duplex/README.md#models`,
+    },
   },
 };
 

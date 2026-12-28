@@ -7,12 +7,16 @@ test("home renders and nav links reach their sections", async ({ page }) => {
   await expect(page).toHaveURL(/#how$/);
 });
 
-test("faq opens and closes", async ({ page }) => {
+test("faq keeps one question open at a time", async ({ page }) => {
   await page.goto("/");
   const q = page.getByRole("button", { name: "Can I try Dundie today?" });
   await expect(q).toHaveAttribute("aria-expanded", "false");
   await q.click();
   await expect(q).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("[data-faq] [aria-expanded=true]")).toHaveCount(1);
+  await expect(page.locator("[data-faq] [role=region]:not([inert])")).toHaveCount(1);
+  await q.click();
+  await expect(page.locator("[data-faq] [aria-expanded=true]")).toHaveCount(0);
 });
 
 test("role tabs switch the prompt", async ({ page }) => {
@@ -20,6 +24,24 @@ test("role tabs switch the prompt", async ({ page }) => {
   await page.getByRole("tab", { name: "Travel English" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("travel", { timeout: 5000 });
 });
+
+for (const [os, userAgent, own, other] of [
+  ["macOS", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "M4 Pro", "RTX 3060 Laptop"],
+  ["Windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "RTX 3060 Laptop", "M4 Pro"],
+  ["Linux", "Mozilla/5.0 (X11; Linux x86_64)", "RTX 3060 Laptop", "M4 Pro"],
+] as const) {
+  test.describe(`benchmark on ${os}`, () => {
+    test.use({ userAgent });
+    test("opens on the visitor's hardware and still switches", async ({ page }) => {
+      const testedOn = { "M4 Pro": "M4 Pro, macOS", "RTX 3060 Laptop": "RTX 3060 Laptop, Linux" };
+      await page.goto("/");
+      await expect(page.getByText(testedOn[own], { exact: true })).toBeVisible();
+      await page.getByRole("radio", { name: own }).press("ArrowLeft");
+      await expect(page.getByText(testedOn[other], { exact: true })).toBeVisible();
+      await expect(page.getByText(testedOn[own], { exact: true })).toBeHidden();
+    });
+  });
+}
 
 test("privacy page is reachable from the footer", async ({ page }) => {
   await page.goto("/");
