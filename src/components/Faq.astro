@@ -10,7 +10,7 @@ import { faqSection } from "@/data/home";
       {faqSection.title}
       <span class="text-ink">{faqSection.accent}</span>
     </h2>
-    <div class="min-w-0 grow-[2] shrink basis-125" data-faq>
+    <div class="min-w-0 grow-2 shrink basis-125" data-faq>
       {faq.map((f, i) => (
         <div class="border-b border-dotted border-line">
           <button
@@ -18,7 +18,7 @@ import { faqSection } from "@/data/home";
             id={`faq-q-${i}`}
             aria-expanded={i === 0}
             aria-controls={`faq-a-${i}`}
-            class="group peer -mx-3 box-border flex w-[calc(100%+--spacing(6))] cursor-pointer items-center justify-between gap-5 rounded-xl px-3 py-5 text-left text-lead leading-[1.4] text-ink transition-colors hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
+            class="group peer -mx-3 box-border flex w-[calc(100%+(--spacing(6)))] cursor-pointer items-center justify-between gap-5 rounded-xl px-3 py-5 text-left text-lead leading-[1.4] text-ink transition-colors hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
           >
             <span>{f.question}</span>
             <span class="flex-none transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none">
@@ -47,13 +47,17 @@ import { faqSection } from "@/data/home";
 <script>
   // Re-run after every view transition: the old page's listeners are gone with its DOM.
   document.addEventListener("astro:page-load", () => {
-    // Each question toggles on its own. Open state lives in aria-expanded; CSS does the rest.
-    document.querySelectorAll<HTMLElement>("[data-faq] button").forEach((b) =>
+    // One open question at a time; clicking the open one closes it. Open state lives in aria-expanded; CSS does the rest.
+    const buttons = document.querySelectorAll<HTMLElement>("[data-faq] button");
+    buttons.forEach((b) =>
       b.addEventListener("click", () => {
-        const open = b.getAttribute("aria-expanded") !== "true";
-        b.setAttribute("aria-expanded", String(open));
-        // Collapsed answers stay out of the accessibility tree and find-in-page focus.
-        document.getElementById(b.getAttribute("aria-controls")!)!.inert = !open;
+        const opening = b.getAttribute("aria-expanded") !== "true";
+        buttons.forEach((o) => {
+          const open = o === b && opening;
+          o.setAttribute("aria-expanded", String(open));
+          // Collapsed answers stay out of the accessibility tree and find-in-page focus.
+          document.getElementById(o.getAttribute("aria-controls")!)!.inert = !open;
+        });
       }),
     );
   });

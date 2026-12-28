@@ -7,12 +7,16 @@ test("home renders and nav links reach their sections", async ({ page }) => {
   await expect(page).toHaveURL(/#how$/);
 });
 
-test("faq opens and closes", async ({ page }) => {
+test("faq keeps one question open at a time", async ({ page }) => {
   await page.goto("/");
   const q = page.getByRole("button", { name: "Can I try Dundie today?" });
   await expect(q).toHaveAttribute("aria-expanded", "false");
   await q.click();
   await expect(q).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("[data-faq] [aria-expanded=true]")).toHaveCount(1);
+  await expect(page.locator("[data-faq] [role=region]:not([inert])")).toHaveCount(1);
+  await q.click();
+  await expect(page.locator("[data-faq] [aria-expanded=true]")).toHaveCount(0);
 });
 
 test("role tabs switch the prompt", async ({ page }) => {
