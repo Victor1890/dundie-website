@@ -164,31 +164,32 @@ export const model = {
     title: "Benchmark results",
     text: "Same 4-bit model and server, a different GPU path on each machine.",
     pickerLabel: "Hardware",
-    /** Figures come from the ADR linked in `source`. Speed is 80 ms divided by the time per frame. */
     platforms: [
       {
         id: "nvidia",
-        label: "NVIDIA",
+        label: "RTX 3060 Laptop",
         flow: ["Rust + Candle", "CUDA", "RTX 3060"],
         stats: [
-          { label: "Per 80 ms of audio", value: "29 ms" },
-          { label: "Speed vs real time", value: "2.8×" },
+          { label: "Per 80 ms of audio", value: "~30 ms" },
+          { label: "Speed vs real time", value: "2.7×" },
         ],
         details: [
-          { label: "GPU memory", value: "4,918 MiB" },
+          { label: "Call start", value: "2.3 s" },
+          { label: "Memory in a call", value: "4.8 GB on the GPU" },
           { label: "Tested on", value: "RTX 3060 Laptop, Linux" },
         ],
       },
       {
         id: "apple",
-        label: "Apple silicon",
+        label: "M4 Pro",
         flow: ["Rust + Candle", "Metal", "M4 GPU"],
         stats: [
-          { label: "Per 80 ms of audio", value: "~38 ms" },
-          { label: "Speed vs real time", value: "2.1×" },
+          { label: "Per 80 ms of audio", value: "36 ms" },
+          { label: "Speed vs real time", value: "2.2×" },
         ],
         details: [
-          { label: "GPU memory", value: "Not measured yet" },
+          { label: "Call start", value: "3.2 s" },
+          { label: "Memory in a call", value: "6.0 GB, shared by CPU and GPU" },
           { label: "Tested on", value: "M4 Pro, macOS" },
         ],
       },
@@ -196,7 +197,7 @@ export const model = {
     note: "Measured on Dundie's own model server. Under 80 ms keeps up with live speech.",
     source: {
       label: "Source",
-      href: `${site.links.github}/blob/HEAD/docs/adr/0004-rust-model-server-on-linux.md`,
+      href: `${site.links.github}/blob/HEAD/server-duplex/README.md#models`,
     },
   },
 };
