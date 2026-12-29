@@ -19,6 +19,8 @@ Without `wrangler.jsonc`, `npx wrangler deploy` runs its auto-setup in CI, insta
 
 Set `SITE_URL` as a Production variable. For Preview deployments, either set it to the preview URL or leave it unset and accept `localhost` canonicals (the build guard will fail, so set it).
 
+The changelog page reads `CHANGELOG.md` from the `dundie` repo during the build, so redeploy after changing that file.
+
 ## Files Cloudflare reads
 
 - `public/_headers`: security headers, plus `immutable` caching for hashed `/_astro/*` files. The CSP keeps `'unsafe-inline'` because Astro inlines the stylesheet and small scripts.

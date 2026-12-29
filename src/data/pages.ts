@@ -13,6 +13,12 @@ export const pages: PageMeta[] = [
       "Talk with Eimy, an open-source AI English teacher. She listens, replies instantly and fixes your mistakes as you speak. Run it on your own GPU.",
   },
   {
+    path: "/changelog",
+    title: "Changelogs | Dundie",
+    description:
+      "Every version of Dundie, newest first: what was added, changed, fixed and removed, with links to the code on GitHub.",
+  },
+  {
     path: "/privacy",
     title: "Privacy | Dundie",
     description:

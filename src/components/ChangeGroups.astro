@@ -1,0 +1,34 @@
+---
+import { site } from "@/data/site";
+import type { ReleaseGroup } from "@/lib/changelog";
+
+interface Props {
+  groups: ReleaseGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+{groups.map((g) => (
+  <div class="grid grid-cols-[--spacing(27.5)_minmax(0,1fr)] gap-x-6 border-t border-dotted border-rule py-4.5 max-sm:grid-cols-1 max-sm:gap-1">
+    <h4 class="m-0 text-ui leading-7 font-medium">{g.title}</h4>
+    <ul class="m-0 flex max-w-160 list-none flex-col gap-2 p-0">
+      {g.items.map((item) => (
+        <li class="text-lead leading-7 text-umber max-sm:text-base max-sm:leading-6.5">
+          {item.parts.map((part, k) => (k % 2 ? <code class="text-[.9em] whitespace-nowrap">{part}</code> : part))}
+          {item.prs.map((n) => (
+            <Fragment>
+              {" "}
+              <a
+                href={`${site.links.github}/pull/${n}`}
+                class="px-0.5 py-1 text-ui whitespace-nowrap text-accent-deep hover:underline"
+              >
+                #{n}
+              </a>
+            </Fragment>
+          ))}
+        </li>
+      ))}
+    </ul>
+  </div>
+))}

@@ -20,3 +20,5 @@ CI order: check, test, build, check:dist, test:e2e.
 ## Environment variables
 
 None yet.
+
+The changelog page reads [CHANGELOG.md](https://github.com/Victor1890/dundie/blob/main/CHANGELOG.md) from the `dundie` repo during the build, so a new version appears after the next build. Each version needs a `v<version>` tag for its code links.
