@@ -15,6 +15,7 @@ const repo = site.links.github;
 const id = (version: string) => `v${version.replaceAll(".", "-")}`;
 const heading = "m-0 text-heading leading-[1.05] font-normal tracking-heading";
 const link = "underline decoration-taupe underline-offset-4";
+const navLink = "rounded-lg px-3 py-2 hover:underline aria-[current]:bg-sand aria-[current]:font-medium";
 ---
 
 <Layout {...page} action={{ label: "← Back to home", href: "/" }}>
@@ -80,13 +81,14 @@ const link = "underline decoration-taupe underline-offset-4";
     <div class="grid grid-cols-[--spacing(50)_minmax(0,1fr)] gap-14 max-nav:grid-cols-1">
       <nav
         aria-label="Versions"
+        data-version-nav
         class="sticky top-6 flex max-h-[calc(100vh-(--spacing(12)))] flex-col self-start overflow-y-auto text-ui max-nav:hidden"
       >
-        <a href="#next" class="py-2 hover:underline">
+        <a href="#next" class={navLink}>
           Next version
         </a>
         {releases.map((r) => (
-          <a href={`#${id(r.version)}`} class="flex justify-between gap-3 py-2 hover:underline">
+          <a href={`#${id(r.version)}`} class:list={[navLink, "flex justify-between gap-3"]}>
             <span>{r.version}</span>
             <span class="text-muted">{r.date.short}</span>
           </a>
@@ -180,6 +182,23 @@ const link = "underline decoration-taupe underline-offset-4";
 </Layout>
 
 <script>
+  // Marks the version being read: the last one whose top has passed the upper part of the screen.
+  const markCurrent = () => {
+    const nav = document.querySelector("[data-version-nav]");
+    if (!nav) return;
+    const articles = [...document.querySelectorAll<HTMLElement>("[data-releases] article")];
+    // The last version may be too short to ever reach the line, so the end of the page selects it.
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? articles.at(-1) : articles.findLast((a) => a.getBoundingClientRect().top <= 120);
+    nav.querySelectorAll("a").forEach((a) => {
+      if (a.hash === `#${(current ?? articles[0])?.id}`) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  // Registered once: the window outlives view transitions, and other pages have no version list.
+  window.addEventListener("scroll", markCurrent, { passive: true });
+  document.addEventListener("astro:page-load", markCurrent);
+
   // Narrow screens start with the three latest versions: the full list is very long there.
   // CSS hides the rest only at that width. Without JavaScript, or with a #hash, everything shows.
   document.addEventListener("astro:page-load", () => {

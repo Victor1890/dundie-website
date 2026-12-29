@@ -77,6 +77,17 @@ test.describe("changelog controls on a narrow screen", () => {
   });
 });
 
+test("version list marks the version being read", async ({ page }) => {
+  await page.goto("/changelog");
+  const nav = page.getByRole("navigation", { name: "Versions" });
+  const current = nav.locator("[aria-current]");
+  await expect(current).toHaveText("Next version");
+  await nav.getByRole("link", { name: /0\.5\.0/ }).click();
+  await expect(current).toContainText("0.5.0");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(current).toContainText("0.0.1");
+});
+
 test("unknown url shows the 404 page", async ({ page }) => {
   const res = await page.goto("/does-not-exist");
   expect(res?.status()).toBe(404);
