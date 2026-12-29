@@ -50,6 +50,44 @@ test("privacy page is reachable from the footer", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Privacy");
 });
 
+test("changelog is reachable from the top navigation", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Changelog" }).click();
+  await expect(page).toHaveURL(/\/changelog\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Changelogs");
+});
+
+test.describe("changelog controls on a narrow screen", () => {
+  test.use({ viewport: { width: 768, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
+  test("copy, machine switch and older versions work", async ({ page }) => {
+    await page.goto("/changelog");
+    await page.getByRole("button", { name: /^Copy ?: Update and start/ }).click();
+    await expect(page.getByRole("button", { name: /^Copied ?: Update and start/ })).toBeVisible();
+    await page.getByText("Apple Silicon", { exact: true }).click();
+    await expect(page.getByText("Terminal 2: start the rest", { exact: true })).toBeVisible();
+
+    const oldest = page.locator("[data-releases] article").last();
+    await expect(oldest).toBeHidden();
+    // A wider screen shows the version list, so every version it links to must show.
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect(oldest).toBeVisible();
+    await page.setViewportSize({ width: 768, height: 900 });
+    await page.getByRole("button", { name: /Show older versions/ }).click();
+    await expect(oldest).toBeVisible();
+  });
+});
+
+test("version list marks the version being read", async ({ page }) => {
+  await page.goto("/changelog");
+  const nav = page.getByRole("navigation", { name: "Versions" });
+  const current = nav.locator("[aria-current]");
+  await expect(current).toHaveText("Next version");
+  await nav.getByRole("link", { name: /0\.5\.0/ }).click();
+  await expect(current).toContainText("0.5.0");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(current).toContainText("0.0.1");
+});
+
 test("unknown url shows the 404 page", async ({ page }) => {
   const res = await page.goto("/does-not-exist");
   expect(res?.status()).toBe(404);

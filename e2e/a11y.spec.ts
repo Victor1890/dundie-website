@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // WCAG 2.2 AA scan of every built page. Fails on any violation.
-for (const path of ["/", "/privacy", "/does-not-exist"]) {
+for (const path of ["/", "/changelog", "/privacy", "/does-not-exist"]) {
   test(`axe: no violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     const { violations } = await new AxeBuilder({ page })
