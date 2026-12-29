@@ -7,6 +7,11 @@ interface Props {
 }
 
 const { groups } = Astro.props;
+
+const prList = new Intl.ListFormat("en-US", {
+  style: "long",
+  type: "conjunction",
+});
 ---
 
 {groups.map((g) => (
@@ -16,17 +21,19 @@ const { groups } = Astro.props;
       {g.items.map((item) => (
         <li class="text-lead leading-7 text-umber max-sm:text-base max-sm:leading-6.5">
           {item.parts.map((part, k) => (k % 2 ? <code class="text-[.9em] whitespace-nowrap">{part}</code> : part))}
-          {item.prs.map((n) => (
-            <Fragment>
-              {" "}
+          {item.prs.length > 0 && " "}
+          {prList.formatToParts(item.prs.map(String)).map(({ type, value }) =>
+            type === "element" ? (
               <a
-                href={`${site.links.github}/pull/${n}`}
+                href={`${site.links.github}/pull/${value}`}
                 class="px-0.5 py-1 text-ui whitespace-nowrap text-accent-deep hover:underline"
               >
-                #{n}
+                #{value}
               </a>
-            </Fragment>
-          ))}
+            ) : (
+              value
+            ),
+          )}
         </li>
       ))}
     </ul>
